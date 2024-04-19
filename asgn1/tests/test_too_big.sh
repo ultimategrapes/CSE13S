@@ -2,7 +2,7 @@
 echo "TOO BIG" > expected.txt
 
 # Runs the program
-./calc -513 513 > out.txt 
+./calc -513 +513 > out.txt 
 
 # Ensures exit code is Zero
 if [ $? -eq 0 ]; then
