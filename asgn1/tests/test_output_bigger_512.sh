@@ -1,8 +1,8 @@
 # Creates the example output
-echo 700 > expected.txt
+echo 1020 > expected.txt
 
 # Runs the program
-./calc 500 200 > out.txt 
+./calc 510 510 > out.txt 
 
 # Ensures exit code is Zero
 if [ $? -ne 0 ]; then
