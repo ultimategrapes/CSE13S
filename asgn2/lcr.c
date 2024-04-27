@@ -11,12 +11,12 @@ int length = sizeof(nameschip) / sizeof(nameschip[0]);
 void moves(int player);
 bool gameover(void);
 int num_players = 3;
-
+unsigned seed = 4823;
 
 int main(void){ //main function
 	//number of players
 			     //
-	printf("Number of players(3 to 11)? "); //prompt
+	printf("Number of players (3 to 10)? "); //prompt
 	int scanf_result = scanf("%d", &num_players); //read the user's response
 						      
 	if (scanf_result < 1 || num_players < 3 || num_players > MAX_PLAYERS) {
@@ -24,12 +24,14 @@ int main(void){ //main function
 		num_players = 3; //use 3 if less than 3
 	}
 
-	unsigned seed = 4823; //seed assignment
 	printf("Random-number seed? ");
 	scanf_result = scanf("%u", &seed);
-	if (scanf_result < 1) {
+
+	if (seed < 1) {
+		//printf("no");
 		fprintf(stderr, "Invalid seed. Using 4823 instead.\n");
-	}	
+	}
+	
 
 	
 	cse13s_random_seed(seed);
@@ -37,24 +39,24 @@ int main(void){ //main function
 	while (gameover() == false){
 		for(int num = 0; num < num_players; num++){
 			for(int turn = 1; turn < 4; turn++){
-				printf("\n%s", player_name[num]);
-				printf("\nturn %d", turn);
+				//printf("\n%s", player_name[num]);
+				//printf("\nturn %d", turn);
 				if (!(nameschip[num] <= 0) && !(gameover())){
 					moves(num);
-				//printing nameschip
 				for(int j = 0; j < 11; j++){
-					printf("%d", nameschip[j]);
+					//printf("%d", nameschip[j]);
 				}
 				}
 
 			}
+			printf("%s: ends her turn with %d\n", player_name[num], nameschip[num]);
 
 		}
 	}
 	//find winner
 	for (int each = 0; each < num_players; each++){
 		if (!(nameschip[each] == 0)){
-			printf("\nwinner is %s", player_name[each]);
+			printf("%s won!\n", player_name[each]);
 
 		}
 	}
@@ -64,8 +66,8 @@ int main(void){ //main function
 
 void randomroll(void){
 	int random_number = (cse13s_random()%6);
-	printf("\nroll is:");
-	printf("%d\n", random_number);
+	//printf("\nroll is:");
+	//printf("%d\n", random_number);
 
 	if (random_number < 3){
 		roll = DOT;
