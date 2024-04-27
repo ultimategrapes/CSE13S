@@ -10,6 +10,7 @@ Position roll = DOT;
 int length = sizeof(nameschip) / sizeof(nameschip[0]);
 void moves(int player);
 bool gameover(void);
+void turns(int turn, int player);
 int num_players = 3;
 unsigned seed = 4823;
 
@@ -38,18 +39,13 @@ int main(void){ //main function
 	
 	while (gameover() == false){
 		for(int num = 0; num < num_players; num++){
-			for(int turn = 1; turn < 4; turn++){
-				//printf("\n%s", player_name[num]);
-				//printf("\nturn %d", turn);
-				if (!(nameschip[num] <= 0) && !(gameover())){
-					moves(num);
-				for(int j = 0; j < 11; j++){
-					//printf("%d", nameschip[j]);
-				}
-				}
-
+			if (nameschip[num] > 3){
+				turns(3, num);
 			}
-			printf("%s: ends her turn with %d\n", player_name[num], nameschip[num]);
+			else {
+				turns(nameschip[num], num);
+			}
+		printf("%s: ends her turn with %d\n", player_name[num], nameschip[num]);
 
 		}
 	}
@@ -63,6 +59,17 @@ int main(void){ //main function
 
 
 }
+void turns(int turn, int player){
+	for(int t = 0; t < turn; t++){
+		if (!(nameschip[player] <= 0) && !(gameover())){
+			moves(player);
+		}
+		for(int j = 0; j < 11; j++){
+			//printf("%d", nameschip[j]);
+		}
+	}
+}
+
 
 void randomroll(void){
 	int random_number = (cse13s_random()%6);
