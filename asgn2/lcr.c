@@ -3,6 +3,7 @@
 #include "names.h"
 #include <stdbool.h>
 #include <stdlib.h>
+#include <ctype.h>
 int nameschip[11] = {3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3};
 typedef enum {DOT, LEFT, CENTER, RIGHT} Position;
 const Position die[6] = {DOT, DOT, DOT, LEFT, CENTER, RIGHT};
@@ -12,8 +13,6 @@ void moves(int player);
 bool gameover(void);
 void turns(int turn, int player);
 int num_players = 3;
-unsigned seed = 4823;
-
 int main(void){ //main function
 	//number of players
 			     //
@@ -25,10 +24,11 @@ int main(void){ //main function
 		num_players = 3; //use 3 if less than 3
 	}
 
+	unsigned seed = 4823;
 	printf("Random-number seed? ");
 	scanf_result = scanf("%u", &seed);
 
-	if (seed < 1) {
+	if (scanf_result < 1) {
 		//printf("no");
 		fprintf(stderr, "Invalid seed. Using 4823 instead.\n");
 	}
