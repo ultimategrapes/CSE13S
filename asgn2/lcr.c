@@ -2,28 +2,133 @@
 #include "cse13s_random.h"
 #include "names.h"
 #include <stdbool.h>
-
-int main(void){
+#include <stdlib.h>
+int nameschip[11] = {3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3};
+typedef enum {DOT, LEFT, CENTER, RIGHT} Position;
+const Position die[6] = {DOT, DOT, DOT, LEFT, CENTER, RIGHT};
+Position roll = DOT;
+int length = sizeof(nameschip) / sizeof(nameschip[0]);
+void moves(int player);
+bool gameover(void);
 int num_players = 3;
-printf("Number of players(3 to 11)? ");
-int scanf_result = scanf("%d", &num_players);
-if (scanf_result < 1 || num_players < 3 || num_players > MAX_PLAYERS) {
-	fprintf(stderr, "Invalud number of players. Using 3 instead.\n");
-	num_players = 3;
+
+
+int main(void){ //main function
+	//number of players
+			     //
+	printf("Number of players(3 to 11)? "); //prompt
+	int scanf_result = scanf("%d", &num_players); //read the user's response
+						      
+	if (scanf_result < 1 || num_players < 3 || num_players > MAX_PLAYERS) {
+		fprintf(stderr, "Invalud number of players. Using 3 instead.\n");
+		num_players = 3; //use 3 if less than 3
+	}
+
+	unsigned seed = 4823; //seed assignment
+	printf("Random-number seed? ");
+	scanf_result = scanf("%u", &seed);
+	if (scanf_result < 1) {
+		fprintf(stderr, "Invalid seed. Using 4823 instead.\n");
+	}	
+
+	
+	cse13s_random_seed(seed);
+	
+	while (gameover() == false){
+		for(int num = 0; num < num_players; num++){
+			for(int turn = 1; turn < 4; turn++){
+				printf("\n%s", player_name[num]);
+				printf("\nturn %d", turn);
+				if (!(nameschip[num] <= 0) && !(gameover())){
+					moves(num);
+				//printing nameschip
+				for(int j = 0; j < 11; j++){
+					printf("%d", nameschip[j]);
+				}
+				}
+
+			}
+
+		}
+	}
+	//find winner
+	for (int each = 0; each < num_players; each++){
+		if (!(nameschip[each] == 0)){
+			printf("\nwinner is %s", player_name[each]);
+
+		}
+	}
+
+
 }
-unsigned seed = 4823;
-printf("Random-number seed? ");
-scanf_result = scanf("%u", &seed);
-if (scanf_result < 1) {
-	fprintf(stderr, "Invalid seed. Using 4823 instead.\n");
+
+void randomroll(void){
+	int random_number = (cse13s_random()%6);
+	printf("\nroll is:");
+	printf("%d\n", random_number);
+
+	if (random_number < 3){
+		roll = DOT;
+	}
+	else if (random_number == 3){
+		roll = LEFT;
+	}
+	else if (random_number == 4){
+		roll =  CENTER;
+	}
+	else {
+		roll = RIGHT;
+	}
 }
 
+void moves(int player){
+	randomroll();
+	if (roll == LEFT){
+		if (player == num_players - 1){
+			nameschip[0] = nameschip[0] + 1;
+			nameschip[player] = nameschip[player] - 1;
+		}
+		else {
+			nameschip[player + 1] = nameschip[player + 1] + 1;
+			nameschip[player] = nameschip[player] - 1;
+		}
+	}
+	else if (roll == CENTER){
+		nameschip[player] = nameschip[player] - 1;
+	}
+	else if (roll == RIGHT){
+		if (player == 0){
+			nameschip[num_players - 1] = nameschip[num_players - 1] + 1;
+			nameschip[player] = nameschip[player] - 1;
+		}
+		else {
+			nameschip[player - 1] = nameschip[player - 1] + 1;
+			nameschip[player] = nameschip[player] - 1;
+		}
+	}
+	else{
+		if (roll == DOT){
+			nameschip[player] = nameschip[player];
+			
+		}
+	}	
+}
+bool gameover(void){
+        int zeros = 0;
+	//return true;
+        for (int i = 0; i < num_players; i++){
+                if (nameschip[i] <= 0){
+                        zeros++;
+                }
 
-
+	}
+        if (zeros == num_players - 1){
+                return true;
+        }
+        return false;
+        
 }
 
-
-
-
+		
 
 
