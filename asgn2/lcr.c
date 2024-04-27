@@ -41,12 +41,19 @@ int main(void){ //main function
 		for(int num = 0; num < num_players; num++){
 			if (nameschip[num] > 3){
 				turns(3, num);
+			
+				printf("%s: ends her turn with %d\n", player_name[num], nameschip[num]);
 			}
-			else {
+			else if (nameschip[num] > 0){
 				turns(nameschip[num], num);
+			
+				printf("%s: ends her turn with %d\n", player_name[num], nameschip[num]);
+				
 			}
-		printf("%s: ends her turn with %d\n", player_name[num], nameschip[num]);
+			else if (nameschip[num] == 0){
+				turns(nameschip[num], num);
 
+			}	
 		}
 	}
 	//find winner
