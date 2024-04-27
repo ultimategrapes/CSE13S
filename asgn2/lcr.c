@@ -20,7 +20,7 @@ int main(void){ //main function
 	int scanf_result = scanf("%d", &num_players); //read the user's response
 						      
 	if (scanf_result < 1 || num_players < 3 || num_players > MAX_PLAYERS) {
-		fprintf(stderr, "Invalud number of players. Using 3 instead.\n");
+		fprintf(stderr, "Invalid number of players. Using 3 instead.\n");
 		num_players = 3; //use 3 if less than 3
 	}
 
