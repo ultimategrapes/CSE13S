@@ -32,19 +32,19 @@ int main(void){ //main function
 		//printf("no");
 		fprintf(stderr, "Invalid seed. Using 4823 instead.\n");
 	}
-	
+		
 
 	
 	cse13s_random_seed(seed);
 	
 	while (gameover() == false){
 		for(int num = 0; num < num_players; num++){
-			if (nameschip[num] > 3){
+			if ((nameschip[num] > 3)&&(gameover()==false)){
 				turns(3, num);
 			
 				printf("%s: ends her turn with %d\n", player_name[num], nameschip[num]);
 			}
-			else if (nameschip[num] > 0){
+			else if ((nameschip[num] > 0)&&(gameover()==false)){
 				turns(nameschip[num], num);
 			
 				printf("%s: ends her turn with %d\n", player_name[num], nameschip[num]);
