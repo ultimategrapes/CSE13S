@@ -16,7 +16,7 @@ unsigned seed = 4823;
 int main(void){ //main function
 	//number of players
 			     //
-	printf("Number of players (3 to 10)? "); //prompt
+	printf("Number of players (3 to 11)? "); //prompt
 	int scanf_result = scanf("%d", &num_players); //read the user's response
 						      
 	if (scanf_result < 1 || num_players < 3 || num_players > MAX_PLAYERS) {
