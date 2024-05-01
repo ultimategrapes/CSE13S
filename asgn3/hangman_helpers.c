@@ -1,6 +1,6 @@
 #include "hangman_helpers.h"
 #include <ctype.h>
-
+#include <string.h>
 bool is_lowercase_letter(char c) {
 	int letter = (int)(c);	
 	if (isupper(letter) > 0){
@@ -14,7 +14,10 @@ bool is_valid_secret(const char *secret) {
 	while (*secret != '\0'){
 		int current = (int)(*secret);
 		if(!( ((96 < current) && (current < 123)) || (current == 32) || (current == 45) || (current == 39) )){
-			printf("invalid character: %c", current);
+			if (strlen(secret) > 256){
+				fprintf(stdout, "the secret phraseis over 256 characters.");
+			}
+			fprintf(stdout, "invalid character: %c\n", current);
 			return false;
 
 		}

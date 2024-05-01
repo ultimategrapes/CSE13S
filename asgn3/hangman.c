@@ -36,7 +36,9 @@ int main(int argc, char **argv){
 	//argv printing (secret word)
 	char *secret_word = argv[1];
 	//printf("The secret word is %s", secret_word);
-	is_valid_secret(secret_word);
+	if (!is_valid_secret(secret_word)){
+		return 1;
+	}
 
 	//get length of the secret word 
 	int secret_length = (int)(strlen(secret_word)); //not including null term
