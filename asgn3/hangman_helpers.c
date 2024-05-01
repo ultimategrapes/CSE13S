@@ -1,0 +1,60 @@
+#include "hangman_helpers.h"
+#include <ctype.h>
+
+bool is_lowercase_letter(char c) {
+	int letter = (int)(c);	
+	if (isupper(letter) > 0){
+		return false;
+	}	
+	return true;
+}
+
+bool is_valid_secret(const char *secret) {
+	int characters = 0;
+	while (*secret != '\0'){
+		int current = (int)(*secret);
+		if(!( ((96 < current) && (current < 123)) || (current == 32) || (current == 45) || (current == 39) )){
+			printf("invalid character: %c", current);
+			return false;
+
+		}
+
+		characters++;
+				
+		//printf("%d",current);
+
+		secret++;
+	}
+
+	if (characters > 256){
+		return false;
+	}
+
+	return true;
+
+}
+
+bool string_contains_character(const char *s, char c) {	
+	
+	while (*s != '\0'){
+		if(*s == c){
+		return true;
+		}
+		s++;
+
+	}
+
+	return false;
+}
+
+
+char read_letter(void) {
+	char letter;
+	printf("Guess letter: ");
+	scanf(" %c", &letter);
+	return letter;
+
+
+
+}
+
