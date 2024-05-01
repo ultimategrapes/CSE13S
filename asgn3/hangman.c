@@ -133,7 +133,7 @@ int main(int argc, char **argv){
 		//else{
 		//	printf("not game over\n");
 		//}
-		printf("\n");
+		
 	}
 	//printf("%s", progress);
 	if (game_over(secret_word, secret_length, duplicates)){
