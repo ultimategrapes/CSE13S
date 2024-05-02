@@ -11,12 +11,13 @@ bool is_lowercase_letter(char c) {
 
 bool is_valid_secret(const char *secret) {
 	int characters = 0;
+	if (strlen(secret) > 256){
+		fprintf(stdout, "the secret phrase is over 256 characters.");
+		return false;
+        }
 	while (*secret != '\0'){
 		int current = (int)(*secret);
 		if(!( ((96 < current) && (current < 123)) || (current == 32) || (current == 45) || (current == 39) )){
-			if (strlen(secret) > 256){
-				fprintf(stdout, "the secret phraseis over 256 characters.");
-			}
 			fprintf(stdout, "invalid character: '%c'\n", current);
 			return false;
 
