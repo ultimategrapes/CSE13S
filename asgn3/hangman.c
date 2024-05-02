@@ -53,12 +53,13 @@ int main(int argc, char **argv){
 	//duplicate getting
 	int duplicates = 0;
 	duplicates = count_diff_chars(secret_word, secret_length);
-//	printf("unique characters:  %d many\n", duplicates);
-//	printf("length of secret word is: %d\n", secret_length);
+	//printf("unique characters:  %d many\n", duplicates);
+	//printf("length of secret word is: %d\n", secret_length);
         count_nonguess(secret_word);
-//	printf("there are %d non guessable letters\n", num_of_special);
-//	int guessable = secret_length - num_of_special - duplicates;
-//	printf("There are %d guessable letters\n", guessable);	
+	//printf("there are %d non guessable letters\n", num_of_special);
+	//int doop = secret_length - num_of_special - duplicates;
+	//int guessable = secret_length - doop;
+	//printf("There are %d guessable letters\n", guessable);	
 	
 	
 	int i = 0;
@@ -246,7 +247,14 @@ int count_diff_chars(char *s, int length){
 	}
 
 	//printf("%s\n", repeated);
-	return (int)(strlen(repeated));	
+	int reps = (int)(strlen(repeated));
+	if (reps == 0){
+		return 1;
+
+	}
+	else{
+	return reps;
+	}	
 }
 
 
