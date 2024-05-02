@@ -139,7 +139,8 @@ int main(int argc, char **argv){
 	}
 	//printf("%s", progress);
 	if (game_over(secret_word, secret_length, duplicates)){
-		printf("    Phrase: ");
+		printf("%s", arts[incorrect]);
+		printf("\n    Phrase: ");
                 print_progress(progress, secret_word, secret_length);
                 printf("%s\n", progress);
                 printf("Eliminated: ");
