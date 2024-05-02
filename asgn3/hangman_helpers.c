@@ -17,7 +17,7 @@ bool is_valid_secret(const char *secret) {
 			if (strlen(secret) > 256){
 				fprintf(stdout, "the secret phraseis over 256 characters.");
 			}
-			fprintf(stdout, "invalid character: %c\n", current);
+			fprintf(stdout, "invalid character: '%c'\n", current);
 			return false;
 
 		}
