@@ -1,9 +1,9 @@
 #include "hangman_helpers.h"
-
 #include <string.h>
+
 bool is_lowercase_letter(char c) {
     //int letter = (int)(c);
-    if ((c > 96) && (c < 123)) {
+    if ((c >= 'a') && (c <= 'z')) {
         return true;
     } else {
         return false;
@@ -51,3 +51,8 @@ char read_letter(void) {
     scanf(" %c", &letter);
     return letter;
 }
+
+
+
+
+

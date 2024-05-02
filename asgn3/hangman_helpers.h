@@ -17,7 +17,7 @@
 // The player loses as soon as they make their 6th incorrect guess.
 #define LOSING_MISTAKE 6
 
-//bool string_contains_character(const char *s, char c);
+bool string_contains_character(const char *s, char c);
 
 char read_letter(void);
 
