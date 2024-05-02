@@ -64,14 +64,16 @@ int main(int argc, char **argv){
 	int i = 0;
 	int correct = 0;
 	int incorrect = 0;
-	int hangman_index = 1;
-	printf("%s", arts[0]);
-	printf("\n");
+	int hangman_index = 0;
 	count_nonguess(secret_word);
+
+	
 	while (!(game_over(secret_word, secret_length, duplicates))){
 		//print length of word, length of things that arent counted in word and the first hanger
 		
-		
+		printf("%s", arts[incorrect]);
+		printf("\n");
+
 		//reading the character and printing what you entered
 		printf("    Phrase: ");
                 print_progress(progress, secret_word, secret_length);
@@ -93,15 +95,6 @@ int main(int argc, char **argv){
 		
 		char current_letter = read_letter();
 			//printf("You entered: %c\n", current_letter);
-		if (hangman_index != 1){
-			
-			printf("%s", arts[hangman_index]);
-			printf("\n");
-		}
-		else{
-			printf("%s", arts[0]);
-			printf("\n");
-		}
 		while ( (string_contains_character(correct_guesses, current_letter)) || (string_contains_character(correct_guesses, current_letter))){
 			current_letter = read_letter();
 
