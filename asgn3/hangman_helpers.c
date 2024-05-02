@@ -2,8 +2,8 @@
 #include <ctype.h>
 #include <string.h>
 bool is_lowercase_letter(char c) {
-	int letter = (int)(c);	
-	if ( (letter > 96) && (letter < 123) ){
+	//int letter = (int)(c);	
+	if  ((c > 96) && (c < 123)) {
 		return true;
 	}
 	else{	
