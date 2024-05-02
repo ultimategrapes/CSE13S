@@ -23,9 +23,7 @@ bool is_valid_secret(const char *secret) {
 			fprintf(stdout, "invalid character: '%c'\n", current);
                         printf("the secret phrase must contain only lowercase letters, spaces, hyphens, and apostrophes\n");
 			return false;
-		}
-		else{
-			return true;
+		
 		}
 		
 	secret++;
