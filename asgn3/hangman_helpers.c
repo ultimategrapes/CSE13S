@@ -12,7 +12,7 @@ bool is_lowercase_letter(char c) {
 bool is_valid_secret(const char *secret) {
 	int characters = 0;
 	if (strlen(secret) > 256){
-		fprintf(stdout, "the secret phrase is over 256 characters.");
+		fprintf(stdout, "the secret phrase is over 256 characters\n");
 		return false;
         }
 	while (*secret != '\0'){
