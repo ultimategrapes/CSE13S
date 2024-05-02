@@ -6,9 +6,7 @@ bool string_contains_character(const char *s, char c);
 
 char read_letter(void);
 int find_index(char *s, char c);
-bool is_valid_secret(const char *secret);
 int count_diff_chars(char *s, int length);
-bool is_lowercase_letter(char c);
 void sort(char *c, int length);
 void print_entire_thing(char *printed);
 void print_progress(char progress[], char *secret, int length0);

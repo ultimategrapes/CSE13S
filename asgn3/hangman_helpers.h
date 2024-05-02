@@ -21,9 +21,9 @@
 
 char read_letter(void);
 
-//bool is_valid_secret(const char *secret);
+bool is_valid_secret(const char *secret);
 
-//bool is_lowercase_letter(char c);
+bool is_lowercase_letter(char c);
 
 static const char *punctuation = " '-";
 
