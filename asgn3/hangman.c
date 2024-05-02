@@ -96,7 +96,7 @@ int main(int argc, char **argv){
 		
 		char current_letter = read_letter();
 			//printf("You entered: %c\n", current_letter);
-		while ( (string_contains_character(correct_guesses, current_letter)) || (string_contains_character(incorrect_guesses, current_letter))){
+		while ( ((string_contains_character(correct_guesses, current_letter)) || (string_contains_character(incorrect_guesses, current_letter))) && (((int)(current_letter) > 96) && ((int)(current_letter) < 123))        ){
 			current_letter = read_letter();
 
 		}	
