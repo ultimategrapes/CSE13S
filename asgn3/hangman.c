@@ -39,6 +39,7 @@ int main(int argc, char **argv){
 	if (!is_valid_secret(secret_word)){
 		return 1;
 	}
+	is_valid_secret(secret_word);
 
 	//get length of the secret word 
 	int secret_length = (int)(strlen(secret_word)); //not including null term
@@ -96,10 +97,19 @@ int main(int argc, char **argv){
 		
 		char current_letter = read_letter();
 			//printf("You entered: %c\n", current_letter);
-		while ((string_contains_character(correct_guesses, current_letter)) || (string_contains_character(incorrect_guesses, current_letter))){
-			current_letter = read_letter();
 
-		}	
+		bool good_guess = false;
+		while(good_guess == false){
+			if (!(((int)(current_letter) < 123) && ((int)(current_letter) > 96))){
+				current_letter = read_letter();
+			}																
+			if (((string_contains_character(correct_guesses, current_letter)) || (string_contains_character(incorrect_guesses, current_letter))) || !(((int)(current_letter) < 123) && ((int)(current_letter) > 96))){
+				current_letter = read_letter();
+			}
+			else{
+				good_guess = true;
+			}
+		}
 
 		//check if youve already guess it
 		if (string_contains_character(correct_guesses, current_letter)){
