@@ -7,7 +7,7 @@ bool is_lowercase_letter(char c) {
 		return true;
 	}
 	else{	
-		return true;
+		return false;
 	}
 }
 
