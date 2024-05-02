@@ -51,6 +51,7 @@ char read_letter(void) {
 	
 	
 	letter = (char)getchar();
+	getchar();
 	//printf("letter int: %d\n", letter);
 	return letter;
 }
