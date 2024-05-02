@@ -1,6 +1,5 @@
 #include "hangman_helpers.h"
 
-#include <ctype.h>
 #include <string.h>
 bool is_lowercase_letter(char c) {
     //int letter = (int)(c);
