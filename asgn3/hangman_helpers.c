@@ -19,6 +19,7 @@ bool is_valid_secret(const char *secret) {
 		int current = (int)(*secret);
 		if(!( ((96 < current) && (current < 123)) || (current == 32) || (current == 45) || (current == 39) )){
 			fprintf(stdout, "invalid character: '%c'\n", current);
+			printf("\n");
 			return false;
 
 		}
