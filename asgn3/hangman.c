@@ -27,7 +27,6 @@ char correct_guesses[26];
 int num_of_special = 0;
 
 int main(int argc, char **argv){
-
 	//argc printing
 	int arrr = argc;
 	arrr++;
@@ -46,8 +45,6 @@ int main(int argc, char **argv){
 	//printf("Length is: %d\n", secret_length);
 	char progress[secret_length + 1];
 	//print_progress(progress, secret_word, secret_length);
-	
-
 
 		
 
@@ -103,8 +100,10 @@ int main(int argc, char **argv){
 			if (!(((int)(current_letter) < 123) && ((int)(current_letter) > 96))){
 				current_letter = read_letter();
 			}																
-			if (((string_contains_character(correct_guesses, current_letter)) || (string_contains_character(incorrect_guesses, current_letter))) || !(((int)(current_letter) < 123) && ((int)(current_letter) > 96))){
+			if (((string_contains_character(correct_guesses, current_letter)) || (string_contains_character(incorrect_guesses, current_letter))) || !(((int)(current_letter) < 123) && ((int)(current_letter) > 96)) || (current_letter == punctuation[0])){
 				current_letter = read_letter();
+			}
+			else if(is_lowercase_letter(current_letter) != true){
 			}
 			else{
 				good_guess = true;

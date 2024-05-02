@@ -48,9 +48,11 @@ bool string_contains_character(const char *s, char c) {
 
 
 char read_letter(void) {
+
+
 	char letter;
 	printf("Guess a letter: ");
-	scanf(" %c", &letter);
+	scanf("%c", &letter);
 	return letter;
 
 
