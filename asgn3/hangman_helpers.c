@@ -52,7 +52,7 @@ char read_letter(void) {
 
 	char letter;
 	printf("Guess a letter: ");
-	scanf("%c", &letter);
+	scanf(" %c", &letter);
 	return letter;
 
 
