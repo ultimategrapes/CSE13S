@@ -1,4 +1,5 @@
 #include "hangman_helpers.h"
+
 #include <string.h>
 
 bool is_lowercase_letter(char c) {
@@ -45,18 +46,12 @@ bool string_contains_character(const char *s, char c) {
 }
 
 char read_letter(void) {
-	
-	printf("Guess a letter: ");
-	char letter;
-	
-	
-	letter = (char)getchar();
-	getchar();
-	//printf("letter int: %d\n", letter);
-	return letter;
+
+    printf("Guess a letter: ");
+    char letter;
+
+    letter = (char) getchar();
+    getchar();
+    //printf("letter int: %d\n", letter);
+    return letter;
 }
-
-
-
-
-

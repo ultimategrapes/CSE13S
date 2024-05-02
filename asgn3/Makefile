@@ -9,6 +9,10 @@ all: $(EXEC)
 $(EXEC): $(EXEC).o hangman_helpers.o
 	$(CC) $^ $(LFLAGS) -o $@
 
+unit_test: unit_test.o hangman_helpers.o
+	$(CC) $^ $(LFLAGS) -o $@
+
+
 %.o: %.c $(HEADERS)
 	$(CC) $(CFLAGS) -c $<
 
