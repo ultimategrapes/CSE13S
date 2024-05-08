@@ -37,12 +37,12 @@ int main(int argc, char **argv) {
         fd = open(filename, O_RDONLY);
 
         if (fd == -1) {
-            printf("Can't open file %s\n", filename);
+            //printf("Can't open file %s\n", filename);
             exit(1);
         }
     } else {
-        printf("Usage: readfile filename\n");
-        printf("       readfile             (reads from stdin)\n");
+        //printf("Usage: readfile filename\n");
+        //printf("       readfile             (reads from stdin)\n");
         exit(1);
     }
 
@@ -123,7 +123,7 @@ int main(int argc, char **argv) {
     res = close(fd);
 
     if (res == -1) {
-        printf("Yikes! Error during close.\n");
+        //printf("Yikes! Error during close.\n");
         exit(1);
     }
 
