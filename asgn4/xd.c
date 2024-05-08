@@ -52,7 +52,7 @@ int main(int argc, char **argv) {
         /*
         * now we can use fd to read the file
         */
-        char buffy[16];
+        unsigned char buffy[16];
         res = read(fd, buffy, 16);
 	//printf("%d", first);
         /*
@@ -68,27 +68,28 @@ int main(int argc, char **argv) {
 		int index = 0;	
             	int printedindex = 0;
 		for (int i = 0; i < res; ++i) {
-			if (isprint(buffy[i]) != 0){
+			unsigned current = (unsigned)buffy[i];
+			//printf("unsigned: %u\n", current);
+			//if (isprint(buffy[i]) != 0){
 			if ( (index >= 0) && (index < 1) ){
 				//printf("%c", isprint(buffy[i]) ? buffy[i] : '.');
-				printf("%02x", buffy[i]);
+				printf("%02x", current);
 				index++;
 				printedindex += 2;
 			}
 			else {
 				//printf("%c ", isprint(buffy[i]) ? buffy[i] : '.'); 
-				printf("%02x ", buffy[i]);
+				printf("%02x ", current);
 				index = 0;
 				printedindex += 3;
-			}
 			}
 			
 				
 				
-				
+			//}	
 				
 			//printf("hex: %02x ", buffy[i]);
-	    }
+	}
 		//printf("%d", printedindex);
 		printedindex = 40 - printedindex;
 		for (int printed = 0; printed < printedindex; printed++){
