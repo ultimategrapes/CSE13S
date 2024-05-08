@@ -1,8 +1,8 @@
 #include <ctype.h>
-#include <stdio.h>
-#include <unistd.h>
-#include <stdlib.h>
 #include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
 
 /*
 * After compiling this program, run it with a filename, like this:
@@ -25,7 +25,7 @@ int main(int argc, char **argv) {
 
     if (argc == 1) {
         // $ readfile
-        fd = 0;     // The file descriptor 0 is stdin.
+        fd = 0; // The file descriptor 0 is stdin.
     } else if (argc == 2) {
         // $ readfile filename
         char *filename = argv[1];
@@ -45,16 +45,15 @@ int main(int argc, char **argv) {
         exit(1);
     }
 
-
     ssize_t res = 0;
-	int first = 0;
+    int first = 0;
     do {
         /*
         * now we can use fd to read the file
         */
         unsigned char buffy[16];
         res = read(fd, buffy, 16);
-	//printf("%d", first);
+        //printf("%d", first);
         /*
         * res = the number of bytes read into buffy
         *       or 0 for end-of-file
@@ -64,47 +63,44 @@ int main(int argc, char **argv) {
             printf("Yikes! Error during read.\n");
             exit(1);
         } else if (res > 0) {
-		printf("%08x: ", first);
-		int index = 0;	
-            	int printedindex = 0;
-		for (int i = 0; i < res; ++i) {
-			unsigned current = (unsigned)buffy[i];
-			//printf("unsigned: %u\n", current);
-			//if (isprint(buffy[i]) != 0){
-			if ( (index >= 0) && (index < 1) ){
-				//printf("%c", isprint(buffy[i]) ? buffy[i] : '.');
-				printf("%02x", current);
-				index++;
-				printedindex += 2;
-			}
-			else {
-				//printf("%c ", isprint(buffy[i]) ? buffy[i] : '.'); 
-				printf("%02x ", current);
-				index = 0;
-				printedindex += 3;
-			}
-			
-				
-				
-			//}	
-				
-			//printf("hex: %02x ", buffy[i]);
-	}
-		//printf("%d", printedindex);
-		printedindex = 40 - printedindex;
-		for (int printed = 0; printed < printedindex; printed++){
-			printf(" ");
-		}
-		printf(" ");
-		for (int i = 0; i < res; ++i) {
-			printf("%c", isprint(buffy[i]) ? buffy[i] : '.'); 
-		}
+            printf("%08x: ", first);
+            int index = 0;
+            int printedindex = 0;
+            for (int i = 0; i < res; ++i) {
+                unsigned current = (unsigned) buffy[i];
+                //printf("unsigned: %u\n", current);
+                //if (isprint(buffy[i]) != 0){
+                if ((index >= 0) && (index < 1)) {
+                    //printf("%c", isprint(buffy[i]) ? buffy[i] : '.');
+                    printf("%02x", current);
+                    index++;
+                    printedindex += 2;
+                } else {
+                    //printf("%c ", isprint(buffy[i]) ? buffy[i] : '.');
+                    printf("%02x ", current);
+                    index = 0;
+                    printedindex += 3;
+                }
+
+                //}
+
+                //printf("hex: %02x ", buffy[i]);
+            }
+            //printf("%d", printedindex);
+            printedindex = 40 - printedindex;
+            for (int printed = 0; printed < printedindex; printed++) {
+                printf(" ");
+            }
+            printf(" ");
+            for (int i = 0; i < res; ++i) {
+                printf("%c", isprint(buffy[i]) ? buffy[i] : '.');
+            }
 
             printf("\n");
         } else {
             // end of file--do nothing
         }
-	first += 16;
+        first += 16;
     } while (res > 0);
 
     /*
@@ -121,7 +117,3 @@ int main(int argc, char **argv) {
 
     return 0;
 }
-
-
-
-
