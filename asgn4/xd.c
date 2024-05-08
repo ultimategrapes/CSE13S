@@ -22,13 +22,14 @@
 
 int main(int argc, char **argv) {
     int fd = 0;
+    char *filename;
 
     if (argc == 1) {
         // $ readfile
         fd = 0; // The file descriptor 0 is stdin.
     } else if (argc == 2) {
         // $ readfile filename
-        char *filename = argv[1];
+        filename = argv[1];
 
         /*
         * now the filename is argv[1]
@@ -45,28 +46,39 @@ int main(int argc, char **argv) {
         exit(1);
     }
 
-    ssize_t res = 0;
+    int res = 0;
     int first = 0;
+
     do {
         /*
         * now we can use fd to read the file
         */
         unsigned char buffy[16];
-        res = read(fd, buffy, 16);
+        int res1 = 0;
         //printf("%d", first);
         /*
         * res = the number of bytes read into buffy
         *       or 0 for end-of-file
         *       or -1 for error
         */
-        if (res == -1) {
-            printf("Yikes! Error during read.\n");
+        while (res1 < 16) {
+            //printf("fd: %d\n", fd);
+            //printf("first res: %d\nfirst res1: %d\n", res, res1);
+            res = read(fd, buffy + res1, 16 - res1);
+            res1 += res;
+            //printf("second res: %d\nsecoond res1: %d\n", res, res1);
+
+            if (res <= 0) {
+                break;
+            }
+        }
+        if (res1 == -1) {
             exit(1);
-        } else if (res > 0) {
+        } else if (res1 > 0) {
             printf("%08x: ", first);
             int index = 0;
             int printedindex = 0;
-            for (int i = 0; i < res; ++i) {
+            for (int i = 0; i < res1; ++i) {
                 unsigned current = (unsigned) buffy[i];
                 //printf("unsigned: %u\n", current);
                 //if (isprint(buffy[i]) != 0){
@@ -92,7 +104,7 @@ int main(int argc, char **argv) {
                 printf(" ");
             }
             printf(" ");
-            for (int i = 0; i < res; ++i) {
+            for (int i = 0; i < res1; ++i) {
                 printf("%c", isprint(buffy[i]) ? buffy[i] : '.');
             }
 
