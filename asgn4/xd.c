@@ -5,11 +5,7 @@
 #include <unistd.h>
 int main(int argc, char **argv) {
     int f, r, s = 0;
-    if (argc == 2) {
-        if ((f = open(argv[1], O_RDONLY)) < 0) {
-            exit(1);
-        }
-    } else {
+    if (!((argc == 1) || ((argc == 2) && ((f = open(argv[1], O_RDONLY)) > 0)))) {
         exit(1);
     }
     do {
