@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 int main(int argc, char **argv) {
-    int f, r, s = 0;
+    int f = 0, r, s = 0;
     if (!((argc == 1) || ((argc == 2) && ((f = open(argv[1], O_RDONLY)) > 0)))) {
         exit(1);
     }
