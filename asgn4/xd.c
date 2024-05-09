@@ -10,27 +10,24 @@ int main(int argc, char **argv) {
     }
     do {
         unsigned char y[16];
-        int e = 0, p = 0, i = 0;
-        while (e < 16) {
-            if ((r = read(f, y + e, 16 - e)) <= 0) {
-                break;
-            }
+        int e = 0, p = 0, i = -1;
+        while ((e < 16) && (r = read(f, y + e, 16 - e)) > 0) {
             e += r;
         }
-        if (e > 0) {
+        if (e) {
             printf("%08x: ", s);
-            for (; i < e; i++) {
+            while (i++ < e - 1) {
                 printf("%02x", y[i]);
                 p += 2;
-                if (i % 2 != 0) {
+                if (i % 2) {
                     printf(" ");
                     p++;
                 }
             }
-            for (i = 0; i < 41 - p; i++) {
+            while (p++ < 41) {
                 printf(" ");
             }
-            for (i = 0; i < e; ++i) {
+            for (i = 0; i < e; i++) {
                 printf("%c", isprint(y[i]) ? y[i] : '.');
             }
             printf("\n");
