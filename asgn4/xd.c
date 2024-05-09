@@ -29,7 +29,7 @@ int main(int argc, char **argv) {
             }
         }
 
-        if (res1 > 0) {
+        if ((res1 > 0) && (res1 != -1)) {
             printf("%08x: ", first);
             int index = 0;
             int printedindex = 0;
