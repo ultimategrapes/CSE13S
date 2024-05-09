@@ -5,20 +5,20 @@
 #include <unistd.h>
 int main(int argc, char **argv) {
     int fd = 0;
-    char *filename;
-    switch (argc) {
-    case 1: fd = 0;
-    case 2:
-        filename = argv[1];
+    if (argc == 1) {
+        fd = 0;
+    } else if (argc == 2) {
+        char *filename = argv[1];
         fd = open(filename, O_RDONLY);
         if (fd == -1) {
             exit(1);
         }
+    } else {
+        exit(1);
     }
     int res = 0;
     int first = 0;
     do {
-        //    printf("?");
         unsigned char buffy[16];
         int res1 = 0;
         while (res1 < 16) {
