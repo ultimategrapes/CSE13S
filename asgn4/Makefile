@@ -8,7 +8,6 @@ CFLAGS+=-gdwarf-4
 .PHONY: all
 all: $(EXECS)
 
-
 .PHONY: format
 format: 
 	clang-format -i -style=file *.[ch]
