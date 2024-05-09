@@ -28,9 +28,8 @@ int main(int argc, char **argv) {
                 break;
             }
         }
-        if (res1 == -1) {
-            exit(1);
-        } else if (res1 > 0) {
+
+        if (res1 > 0) {
             printf("%08x: ", first);
             int index = 0;
             int printedindex = 0;
@@ -56,6 +55,7 @@ int main(int argc, char **argv) {
             }
             printf("\n");
         } else {
+            exit(1);
         }
         first += 16;
     } while (res > 0);
