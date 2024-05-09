@@ -4,35 +4,64 @@
 #include <stdlib.h>
 #include <unistd.h>
 int main(int argc, char **argv) {
-    int f = 0, r, s = 0;
-    if (!((argc == 1) || ((argc == 2) && ((f = open(argv[1], O_RDONLY)) > 0)))) {
+    int fd = 0;
+    if (argc == 1) {
+        fd = 0;
+    } else if (argc == 2) {
+        char *filename = argv[1];
+        fd = open(filename, O_RDONLY);
+        if (fd == -1) {
+            exit(1);
+        }
+    } else {
         exit(1);
     }
+    int res = 0;
+    int first = 0;
     do {
-        unsigned char y[16];
-        int e = 0, p = 0, i = -1;
-        while ((e < 16) && (r = read(f, y + e, 16 - e)) > 0) {
-            e += r;
+        unsigned char buffy[16];
+        int res1 = 0;
+        while (res1 < 16) {
+            res = read(fd, buffy + res1, 16 - res1);
+            res1 += res;
+            if (res <= 0) {
+                break;
+            }
         }
-        if (e) {
-            printf("%08x: ", s);
-            while (i++ < e - 1) {
-                printf("%02x", y[i]);
-                p += 2;
-                if (i % 2) {
-                    printf(" ");
-                    p++;
+        if (res1 == -1) {
+            exit(1);
+        } else if (res1 > 0) {
+            printf("%08x: ", first);
+            int index = 0;
+            int printedindex = 0;
+            for (int i = 0; i < res1; ++i) {
+                unsigned current = (unsigned) buffy[i];
+                if ((index < 1)) {
+                    printf("%02x", current);
+                    index++;
+                    printedindex += 2;
+                } else {
+                    printf("%02x ", current);
+                    index = 0;
+                    printedindex += 3;
                 }
             }
-            while (p++ < 41) {
+            printedindex = 40 - printedindex;
+            for (int printed = 0; printed < printedindex; printed++) {
                 printf(" ");
             }
-            for (i = 0; i < e; i++) {
-                printf("%c", isprint(y[i]) ? y[i] : '.');
+            printf(" ");
+            for (int i = 0; i < res1; ++i) {
+                printf("%c", isprint(buffy[i]) ? buffy[i] : '.');
             }
             printf("\n");
+        } else {
         }
-        s += 16;
-    } while (r > 0);
-    close(f);
+        first += 16;
+    } while (res > 0);
+    res = close(fd);
+    if (res == -1) {
+        exit(1);
+    }
+    return 0;
 }

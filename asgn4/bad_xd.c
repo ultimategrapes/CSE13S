@@ -1,38 +1,38 @@
+#include <ctype.h>
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-
 int main(int argc, char **argv) {
-    int fd = 0;
-    int b = 16;
-    if (argc == 2 && (fd = open(argv[1], O_RDONLY)) == -1)
+    int f = 0, r, s = 0;
+    if (!((argc == 1) || ((argc == 2) && ((f = open(argv[1], O_RDONLY)) > 0)))) {
         exit(1);
-    else if (argc != 1)
-        exit(1);
-    int f = 0;
-    ssize_t r;
+    }
     do {
-        unsigned char buf[b];
-        ssize_t s = 0;
-        while (s < b && (r = read(fd, buf + s, b - s)) > 0)
-            s += r;
-        if (s == -1)
-            exit(1);
-        else if (s > 0) {
-            printf("%08x: ", f);
-            for (int i = 0; i < s; ++i)
-                printf("%02x ", buf[i]);
-            for (int i = 0; i < (b - s) * 3; ++i)
+        unsigned char y[16];
+        int e = 0, p = 0, i = -1;
+        while ((e < 16) && (r = read(f, y + e, 16 - e)) > 0) {
+            e += r;
+        }
+        if (e) {
+            printf("%08x: ", s);
+            while (i++ < e - 1) {
+                printf("%02x", y[i]);
+                p += 2;
+                if (i % 2) {
+                    printf(" ");
+                    p++;
+                }
+            }
+            while (p++ < 41) {
                 printf(" ");
-            printf(" ");
-            for (int i = 0; i < s; ++i)
-                printf("%c", isprint(buf[i]) ? buf[i] : '.');
+            }
+            for (i = 0; i < e; i++) {
+                printf("%c", isprint(y[i]) ? y[i] : '.');
+            }
             printf("\n");
         }
-        f += s;
+        s += 16;
     } while (r > 0);
-    if (close(fd) == -1)
-        exit(1);
-    return 0;
+    close(f);
 }
