@@ -1,5 +1,5 @@
 CC=clang
-CFLAGS=-Wall -Wextra -Wstrict-prototypes -Werror -pedantic
+CFLAGS= -Werror -Wall -Wextra -Wconversion -Wdouble-promotion -Wstrict-prototypes -pedantic
 EXECS= xd bad_xd
 
 # Ensure that executable supports debugging.

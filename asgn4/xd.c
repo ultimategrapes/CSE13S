@@ -16,13 +16,13 @@ int main(int argc, char **argv) {
     } else {
         exit(1);
     }
-    int res = 0;
+    ssize_t res = 0;
     int first = 0;
     do {
         unsigned char buffy[16];
         int res1 = 0;
         while (res1 < 16) {
-            res = read(fd, buffy + res1, 16 - res1);
+            res = read(fd, buffy + res1, (unsigned long) (16 - res1));
             res1 += res;
             if (res <= 0) {
                 break;

@@ -4,14 +4,15 @@
 #include <stdlib.h>
 #include <unistd.h>
 int main(int argc, char **argv) {
-    int f = 0, r, s = 0;
+    int f = 0, s = 0;
+    long r;
     if (!((argc == 1) || ((argc == 2) && ((f = open(argv[1], O_RDONLY)) > 0)))) {
         exit(1);
     }
     do {
         unsigned char y[16];
         int e = 0, p = 0, i = -1;
-        while ((e < 16) && (r = read(f, y + e, 16 - e)) > 0) {
+        while ((e < 16) && (r = read(f, y + e, (unsigned long) (16 - e))) > 0) {
             e += r;
         }
         if (e) {
