@@ -23,7 +23,7 @@ double Abs(double x) {
  */
 double Sqrt(double x) {
     if (x < 0) {
-        return 0.0;
+        return nan("nan");
     }
     double old = 0.0;
     double new = 1.0;
