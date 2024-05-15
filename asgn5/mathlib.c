@@ -44,7 +44,7 @@ double Sin(double x) {
     double ss = x;
     double summy = 0;
     int index = 0;
-    while (Abs(ss) < EPSILON) {
+    while (Abs(ss) > EPSILON) {
         summy += ss;
         index++;
         ss *= -x * x / (2 * index * (2 * index + 1));
