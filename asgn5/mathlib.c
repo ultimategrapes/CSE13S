@@ -3,13 +3,13 @@
 #include <math.h>
 #include <stdio.h>
 
-int factorial(int x) {
-    if (x == 0) {
-        return 1;
-    } else {
-        return x * factorial(x - 1);
-    }
-}
+//int factorial(int x) {
+//  if (x == 0) {
+//    return 1;
+// } else {
+//   return x * factorial(x - 1);
+// }
+//}
 double Abs(double x) {
     if (x < 0) {
         return -(x);
@@ -40,14 +40,14 @@ double Sqrt(double x) {
  * Compute the sine of x.
  */
 double Sin(double x) {
-    double sin = fmod(x, 2 * M_PI);
+    x = fmod(x, 2 * M_PI);
     double ss = x;
     double summy = 0;
     int index = 0;
     while (Abs(ss) < EPSILON) {
         summy += ss;
         index++;
-        ss *= -sin * sin / (2 * index * (2 * index + 1));
+        ss *= -x * x / (2 * index * (2 * index + 1));
         //double currentcrament = pow(x, power) / factorial(power);
         //summy += currentcrament * pow(-1, index);
         //printf("sgn current: %f\n", pow(-1, index));
@@ -61,14 +61,14 @@ double Sin(double x) {
  * Compute the cosine of x.
  */
 double Cos(double x) {
-    double cos = fmod(x, 2 * M_PI);
+    x = fmod(x, 2 * M_PI);
     double cc = 1;
     double summy = 0;
     int index = 0;
     while (Abs(cc) > EPSILON) {
         summy += cc;
         index++;
-        cc *= -cos * cos / (2 * index * (2 * index - 1));
+        cc *= -x * x / (2 * index * (2 * index - 1));
     }
     return summy;
 }

@@ -7,7 +7,7 @@
  * Compute the absolute value of x.
  */
 
-int factorial(int x);
+//int factorial(int x);
 double Abs(double x);
 
 /*

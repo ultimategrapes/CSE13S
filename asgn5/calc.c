@@ -14,9 +14,6 @@ int main(void) {
     double sqrt4 = Sqrt(16.0);
     printf("tesiing Sqrt with 16.0: %.10f\n", sqrt4);
 
-    int factorialed = factorial(3);
-    printf("testing factorial with 3: %d\n", factorialed);
-
     double sinsin = Sin(7);
     printf("testing sin with 7: %f\n", sinsin);
 
