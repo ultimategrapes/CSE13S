@@ -29,7 +29,10 @@ int main(void) {
         stack_clear();
         char current[256];
         printf("> ");
-        fgets(current, sizeof(current), stdin);
+        if (fgets(current, sizeof(current), stdin) == NULL || feof(stdin)) {
+            // Exit the loop if EOF or error encountered
+            break;
+        };
 
         //printf("---- you have typed in: %s\n", current);
         double currentdouble;
