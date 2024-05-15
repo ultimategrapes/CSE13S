@@ -28,7 +28,7 @@ int main(void) {
         //for(int z = 0; z < 1; z++){
         stack_clear();
         char current[256];
-        printf("> ");
+        fprintf(stderr, "> ");
         if (fgets(current, sizeof(current), stdin) == NULL || feof(stdin)) {
             // Exit the loop if EOF or error encountered
             break;
