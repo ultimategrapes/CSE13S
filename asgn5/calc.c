@@ -8,7 +8,6 @@
 #include <string.h>
 #include <unistd.h>
 bool moving(const char *token, bool libm);
-void newline(void);
 float io;
 bool error = false;
 int main(int argc, char **argv) {
@@ -32,12 +31,17 @@ int main(int argc, char **argv) {
 	while (true){
 		char current[256];
 		fprintf(stderr, "> ");
-if (fgets(current, sizeof(current), stdin) == NULL) {
+	if (fgets(current, sizeof(current), stdin) == NULL) {
             // Exit the loop if EOF or error encountered
             break;
         }
 
-token = strtok_r(current, " ", &saveptr);
+	size_t len = strlen(current);
+	if (len > 0 && current[len - 1] == '\n'){
+		current[len -1] = '\0';
+	}
+
+	token = strtok_r(current, " ", &saveptr);
 
     while (token != NULL && !error) {
         if (!moving(token, libm)) {
@@ -48,10 +52,12 @@ token = strtok_r(current, " ", &saveptr);
 
         if (!error) {
             stack_print();
-            newline();
-        }
-    }
+            printf("\n");
 
+        }
+	stack_clear();
+    }
+    return 0;
 }
 bool moving(const char *token, bool libm) {
     double num;
@@ -59,7 +65,7 @@ bool moving(const char *token, bool libm) {
         if (!stack_push(num)) {
             fprintf(stderr, ERROR_NO_SPACE, num);
             error = true;
-            //stack_clear();
+            stack_clear();
             return false;
         }
     } else if (strlen(token) == 1) {
@@ -68,7 +74,7 @@ bool moving(const char *token, bool libm) {
             if (!apply_binary_operator(binary_operators[op])) {
                 fprintf(stderr, ERROR_BINARY_OPERATOR);
                 error = true;
-                //stack_clear();
+                stack_clear();
                 return false;
             }
 
@@ -76,22 +82,24 @@ bool moving(const char *token, bool libm) {
             unary_operator_fn func = libm ? libm_unary_operators[op] : my_unary_operators[op];
             if (!apply_unary_operator(func)) {
                 fprintf(stderr, ERROR_UNARY_OPERATOR);
-                error = true;
+                stack_clear();
+		error = true;
                 return false;
             }
 
         } else {
             fprintf(stderr, ERROR_BAD_CHAR, op);
             error = true;
+		stack_clear();
             return false;
         }
     } else {
         fprintf(stderr, ERROR_BAD_STRING, token);
         error = true;
+	stack_clear();
+return false;
     }
     return true;
 }
 
-void newline(void) {
-    printf("\n");
-}
+
