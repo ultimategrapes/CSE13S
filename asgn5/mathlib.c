@@ -84,6 +84,6 @@ double Cos(double x) {
  *  Therefore, it will instead to converge to a very, very small
  *  number resulting in a very, very large value of Tan(pi/2).
  */
-double Tan(double x){
-	return Sin(x) / Cos(x);
+double Tan(double x) {
+    return Sin(x) / Cos(x);
 }
