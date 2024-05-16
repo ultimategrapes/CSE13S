@@ -38,8 +38,6 @@ void stack_clear(void) {
 }
 
 void stack_print(void) {
-    printf("stack size: %d\n", stack_size);
-    printf("jojo\n");
     if (stack_size == 0) {
         return;
     }
