@@ -29,6 +29,15 @@ int main(int argc, char **argv) {
 
         token = strtok_r(line, " ", &saveptr);
     }
+	while (true){
+		char current[256];
+		fprintf(stderr, "> ");
+if (fgets(current, sizeof(current), stdin) == NULL) {
+            // Exit the loop if EOF or error encountered
+            break;
+        }
+
+token = strtok_r(current, " ", &saveptr);
 
     while (token != NULL && !error) {
         if (!moving(token, libm)) {
@@ -37,27 +46,13 @@ int main(int argc, char **argv) {
         token = strtok_r(NULL, " ", &saveptr);
     }
 
-    //char *token;
-    //char *saveptr;
-    while (!error) {
-        //char *token;
-        //char *saveptr;
-        //for(int z = 0; z < 1; z++){
-        stack_clear();
-        char current[256];
-        fprintf(stderr, "> ");
-        if (fgets(current, sizeof(current), stdin) == NULL) {
-            // Exit the loop if EOF or error encountered
-            break;
-        }
-        token = strtok_r(current, " ", &saveptr);
         if (!error) {
             stack_print();
             newline();
         }
     }
-}
 
+}
 bool moving(const char *token, bool libm) {
     double num;
     if (parse_double(token, &num)) {
