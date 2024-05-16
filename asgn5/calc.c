@@ -57,9 +57,9 @@ int main(void) {
                  //       printf("%.10f\n", result);
                         stack_push(result);
                     }		
-		else if (my_unary_operators[(unsigned char) operator_char]){
-                        result = my_unary_operators[(unsigned char) operator_char](left);
-                        printf("result: %f\n", result);
+		else if (my_unary_operators[(unsigned) operator_char]){
+                        result = my_unary_operators[(unsigned char) operator_char](right);
+                        //printf("result: %f\n", result);
                //         printf("%.10f\n", result);
                         stack_push(result);
                     }
