@@ -60,38 +60,44 @@ int main(int argc, char **argv) {
 }
 bool search_error(const char *token, bool lili) {
     double num;
-    if (parse_double(token, &num) && !stack_push(num)) {
-        fprintf(stderr, ERROR_NO_SPACE, num);
-        error = true;
-        stack_clear();
-        return false;
-    } else if (strlen(token) == 1) {
-        unsigned char op = (unsigned char) token[0];
-        if (binary_operators[op] && !apply_binary_operator(binary_operators[op])) {
-            fprintf(stderr, ERROR_BINARY_OPERATOR);
-            error = true;
-            stack_clear();
-            return false;
-
-        } else if ((my_unary_operators[op] || (lili && libm_unary_operators[op]))) {
-            if (!apply_unary_operator(func)) {
-                unary_operator_fn func = lili ? libm_unary_operators[op] : my_unary_operators[op];
-                fprintf(stderr, ERROR_UNARY_OPERATOR);
-                stack_clear();
-                error = true;
-                return false;
-
-            } else {
-                fprintf(stderr, ERROR_BAD_CHAR, op);
-                error = true;
-                stack_clear();
-                return false;
-            }
-        } else {
-            fprintf(stderr, ERROR_BAD_STRING, token);
+    if (parse_double(token, &num)) {
+        if (!stack_push(num)) {
+            fprintf(stderr, ERROR_NO_SPACE, num);
             error = true;
             stack_clear();
             return false;
         }
-        return true;
+    } else if (strlen(token) == 1) {
+        unsigned char op = (unsigned char) token[0];
+        if (binary_operators[op]) {
+            if (!apply_binary_operator(binary_operators[op])) {
+                fprintf(stderr, ERROR_BINARY_OPERATOR);
+                error = true;
+                stack_clear();
+                return false;
+            }
+
+        } else if (my_unary_operators[op] || (lili && libm_unary_operators[op])) {
+            unary_operator_fn func = lili ? libm_unary_operators[op] : my_unary_operators[op];
+            if (!apply_unary_operator(func)) {
+                fprintf(stderr, ERROR_UNARY_OPERATOR);
+                stack_clear();
+                error = true;
+                return false;
+            }
+
+        } else {
+            fprintf(stderr, ERROR_BAD_CHAR, op);
+            error = true;
+            stack_clear();
+            return false;
+        }
+    } else {
+        fprintf(stderr, ERROR_BAD_STRING, token);
+        error = true;
+        stack_clear();
+        return false;
     }
+    return true;
+}
+
