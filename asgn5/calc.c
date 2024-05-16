@@ -29,6 +29,7 @@ int main(int argc, char **argv) {
         token = strtok_r(line, " ", &saveptr);
     }
 	while (true){
+		error = false;
 		char current[256];
 		fprintf(stderr, "> ");
 	if (fgets(current, sizeof(current), stdin) == NULL) {
