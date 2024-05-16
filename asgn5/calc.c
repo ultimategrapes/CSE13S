@@ -100,4 +100,3 @@ bool search_error(const char *token, bool lili) {
     }
     return true;
 }
-
