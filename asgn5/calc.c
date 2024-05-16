@@ -28,35 +28,34 @@ int main(int argc, char **argv) {
 
         token = strtok_r(line, " ", &saveptr);
     }
-	while (true){
-		error = false;
-		char current[256];
-		fprintf(stderr, "> ");
-	if (fgets(current, sizeof(current), stdin) == NULL) {
+    while (true) {
+        error = false;
+        char current[256];
+        fprintf(stderr, "> ");
+        if (fgets(current, sizeof(current), stdin) == NULL) {
             // Exit the loop if EOF or error encountered
             break;
         }
 
-	size_t len = strlen(current);
-	if (len > 0 && current[len - 1] == '\n'){
-		current[len -1] = '\0';
-	}
-
-	token = strtok_r(current, " ", &saveptr);
-
-    while (token != NULL && !error) {
-        if (!moving(token, libm)) {
-            error = true;
+        size_t len = strlen(current);
+        if (len > 0 && current[len - 1] == '\n') {
+            current[len - 1] = '\0';
         }
-        token = strtok_r(NULL, " ", &saveptr);
-    }
+
+        token = strtok_r(current, " ", &saveptr);
+
+        while (token != NULL && !error) {
+            if (!moving(token, libm)) {
+                error = true;
+            }
+            token = strtok_r(NULL, " ", &saveptr);
+        }
 
         if (!error) {
             stack_print();
             printf("\n");
-
         }
-	stack_clear();
+        stack_clear();
     }
     return 0;
 }
@@ -84,23 +83,21 @@ bool moving(const char *token, bool libm) {
             if (!apply_unary_operator(func)) {
                 fprintf(stderr, ERROR_UNARY_OPERATOR);
                 stack_clear();
-		error = true;
+                error = true;
                 return false;
             }
 
         } else {
             fprintf(stderr, ERROR_BAD_CHAR, op);
             error = true;
-		stack_clear();
+            stack_clear();
             return false;
         }
     } else {
         fprintf(stderr, ERROR_BAD_STRING, token);
         error = true;
-	stack_clear();
-return false;
+        stack_clear();
+        return false;
     }
     return true;
 }
-
-
