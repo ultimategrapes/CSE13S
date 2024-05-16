@@ -7,22 +7,22 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-bool moving(const char *token, bool libm);
+
+bool search_error(const char *token, bool lili);
+
 float io;
 bool error = false;
+
 int main(int argc, char **argv) {
-    //const char *token;
     const char *token;
     char *saveptr;
     int opt;
     char line[1024];
-    bool libm = false;
+    bool lili = false;
     error = false;
     while ((opt = getopt(argc, argv, "mh")) != -1) {
-        //	char *token;
-        //char*saveptr;
         switch (opt) {
-        case 'm': libm = true; break;
+        case 'm': lili = true; break;
         case 'h': printf(USAGE, argv[1]); return 1;
         }
 
@@ -33,7 +33,6 @@ int main(int argc, char **argv) {
         char current[256];
         fprintf(stderr, "> ");
         if (fgets(current, sizeof(current), stdin) == NULL) {
-            // Exit the loop if EOF or error encountered
             break;
         }
 
@@ -45,7 +44,7 @@ int main(int argc, char **argv) {
         token = strtok_r(current, " ", &saveptr);
 
         while (token != NULL && !error) {
-            if (!moving(token, libm)) {
+            if (!search_error(token, lili)) {
                 error = true;
             }
             token = strtok_r(NULL, " ", &saveptr);
@@ -59,45 +58,40 @@ int main(int argc, char **argv) {
     }
     return 0;
 }
-bool moving(const char *token, bool libm) {
+bool search_error(const char *token, bool lili) {
     double num;
-    if (parse_double(token, &num)) {
-        if (!stack_push(num)) {
-            fprintf(stderr, ERROR_NO_SPACE, num);
+    if (parse_double(token, &num) && !stack_push(num)) {
+        fprintf(stderr, ERROR_NO_SPACE, num);
+        error = true;
+        stack_clear();
+        return false;
+    } else if (strlen(token) == 1) {
+        unsigned char op = (unsigned char) token[0];
+        if (binary_operators[op] && !apply_binary_operator(binary_operators[op])) {
+            fprintf(stderr, ERROR_BINARY_OPERATOR);
             error = true;
             stack_clear();
             return false;
-        }
-    } else if (strlen(token) == 1) {
-        unsigned char op = (unsigned char) token[0];
-        if (binary_operators[op]) {
-            if (!apply_binary_operator(binary_operators[op])) {
-                fprintf(stderr, ERROR_BINARY_OPERATOR);
-                error = true;
-                stack_clear();
-                return false;
-            }
 
-        } else if (my_unary_operators[op] || (libm && libm_unary_operators[op])) {
-            unary_operator_fn func = libm ? libm_unary_operators[op] : my_unary_operators[op];
+        } else if ((my_unary_operators[op] || (lili && libm_unary_operators[op]))) {
             if (!apply_unary_operator(func)) {
+                unary_operator_fn func = lili ? libm_unary_operators[op] : my_unary_operators[op];
                 fprintf(stderr, ERROR_UNARY_OPERATOR);
                 stack_clear();
                 error = true;
                 return false;
-            }
 
+            } else {
+                fprintf(stderr, ERROR_BAD_CHAR, op);
+                error = true;
+                stack_clear();
+                return false;
+            }
         } else {
-            fprintf(stderr, ERROR_BAD_CHAR, op);
+            fprintf(stderr, ERROR_BAD_STRING, token);
             error = true;
             stack_clear();
             return false;
         }
-    } else {
-        fprintf(stderr, ERROR_BAD_STRING, token);
-        error = true;
-        stack_clear();
-        return false;
+        return true;
     }
-    return true;
-}
