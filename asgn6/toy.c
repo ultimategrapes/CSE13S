@@ -27,7 +27,7 @@ int main(void) {
         for (int i = 0; i < 256; i++) {
             (ip.key)[i] = 0;
         }
-//	printf("creating on: %d\n", ip.id);
+        //	printf("creating on: %d\n", ip.id);
         sprintf(ip.key, "%d", i);
         list_add(l, pickitem(i, ip));
     }
