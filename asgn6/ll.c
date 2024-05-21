@@ -3,12 +3,14 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+//this function returns a pointer to a LL structure
 LL * list_create(void)
 {
 	LL *l = (LL *)malloc(sizeof(LL));
 	if (l == NULL) {
 		return NULL;
 	}
+	//creates an empty list
 	l->head = NULL;
 	return l;
 }
@@ -52,7 +54,28 @@ void list_destroy(LL** ll){
 	return;
 }
 void list_remove(LL* ll, bool(*cmpfn)(item *, item *), item* iptr){
-	list_find(ll, cmpfn, iptr);
+	item *temp = list_find(ll, cmpfn, iptr);
+	if (temp != NULL){
+		Node *previous = NULL;
+		Node *current = ll-> head;
+		while(current != NULL){
+			if(cmpfn(temp, &current->data)){
+				if(previous == NULL){
+					ll->head = current->next;
+				}
+				else if(previous !=NULL){
+					previous->next = current->next;
+				}
+				free(current);
+				return;	
+			}
+			previous = current;
+			current = current->next;
+		
+		
+		}
+	}	
+	
 	return;
 }
 
