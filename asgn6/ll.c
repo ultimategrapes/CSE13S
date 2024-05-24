@@ -57,9 +57,9 @@ void list_destroy(LL **ll) {
         free(current);
         current = nnext;
     }
-    free(temp);
     Node *tail = (temp)->tail;
     free(tail);
+    free(temp);
     *ll = NULL;
 
     return;
