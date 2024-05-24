@@ -59,8 +59,6 @@ void list_destroy(LL **ll) {
     }
     free(temp);
     *ll = NULL;
-
-    return;
 }
 void list_remove(LL *ll, bool (*cmpfn)(item *, item *), item *iptr) {
     item *temp = list_find(ll, cmpfn, iptr);
