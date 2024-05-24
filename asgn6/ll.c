@@ -12,6 +12,7 @@ LL *list_create(void) {
     }
     //creates an empty list
     l->head = NULL;
+    l->tail = NULL;
     return l;
 }
 
@@ -24,15 +25,16 @@ bool list_add(LL *l, item *i) {
     n->next = NULL;
     if (l->head == NULL) {
         l->head = n;
+        l->tail = n;
         return true;
-    } else {
-        Node *tail = l->head;
-        while (tail->next != NULL) {
-            tail = tail->next;
-        }
-        tail->next = n;
-        return true;
+
     }
+
+    else {
+        l->tail->next = n;
+        l->tail = n;
+    }
+    return true;
 }
 
 item *list_find(LL *l, bool (*cmpfn)(item *, item *), item *i) {
