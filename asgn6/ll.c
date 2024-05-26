@@ -60,24 +60,32 @@ void list_destroy(LL **ll) {
     *ll = NULL;
 }
 void list_remove(LL *ll, bool (*cmpfn)(item *, item *), item *iptr) {
-    item *temp = list_find(ll, cmpfn, iptr);
-    if (temp != NULL) {
+    if (ll->head != NULL) {
         Node *previous = NULL;
         Node *current = ll->head;
         while (current != NULL) {
-            if (cmpfn(temp, &current->data)) {
+            if (cmpfn(&current->data, iptr)) {
                 if (previous == NULL) {
                     ll->head = current->next;
-                } else if (previous != NULL) {
-                    previous->next = current->next;
+                    if (current->next == NULL) {
+                        ll->tail = NULL;
+                    }
                 }
-                free(current);
-                return;
+             else if (previous != NULL) {
+                previous->next = current->next;
+                if (current->next == NULL) {
+
+                    ll->tail = previous;
+                }
             }
-            previous = current;
-            current = current->next;
+            free(current);
+            return;
         }
+
+        previous = current;
+        current = current->next;
     }
 
     return;
+}
 }
