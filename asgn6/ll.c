@@ -15,7 +15,6 @@ LL *list_create(void) {
     l->tail = NULL;
     return l;
 }
-
 bool list_add(LL *l, item *i) {
     Node *n = (Node *) malloc(sizeof(Node));
     if (n == NULL) {
@@ -27,16 +26,13 @@ bool list_add(LL *l, item *i) {
         l->head = n;
         l->tail = n;
         return true;
-
     }
-
     else {
         l->tail->next = n;
         l->tail = n;
     }
     return true;
 }
-
 item *list_find(LL *l, bool (*cmpfn)(item *, item *), item *i) {
     Node *n = l->head;
     while (n != NULL) {
@@ -47,7 +43,6 @@ item *list_find(LL *l, bool (*cmpfn)(item *, item *), item *i) {
     }
     return NULL;
 }
-
 void list_destroy(LL **ll) {
     Node *current = (*ll)->head;
     Node *nnext;
@@ -74,18 +69,15 @@ void list_remove(LL *ll, bool (*cmpfn)(item *, item *), item *iptr) {
              else if (previous != NULL) {
                 previous->next = current->next;
                 if (current->next == NULL) {
-
                     ll->tail = previous;
                 }
             }
             free(current);
             return;
         }
-
         previous = current;
         current = current->next;
     }
-
     return;
 }
 }

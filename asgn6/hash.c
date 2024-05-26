@@ -22,9 +22,12 @@ Hashtable *hash_create(void) {
 bool hash_put(Hashtable *h, char *key, int val) {
     int hashed = (int) hash(key) % 10;
     item *i = malloc(sizeof(item));
+    if(i == NULL){
+	    return false;
+	   }
     strcpy(i->key, key);
     i->id = val;
-
+	list_remove(h->buket[hashed], cmp, i);
     list_add(h->buket[hashed], i);
 
     return true;
@@ -33,7 +36,8 @@ bool hash_put(Hashtable *h, char *key, int val) {
 int *hash_get(Hashtable *h, char *key) {
     //printf("STARTING HASHGET\n");
     size_t hashed = hash(key);
-    //printf("HASHED IS: %d\n",(int) hashed);
+
+    
     Node current;
     strcpy(current.data.key, key);
 
@@ -44,13 +48,15 @@ int *hash_get(Hashtable *h, char *key) {
     } else {
         return &find->id;
     }
+    
 }
 
 void hash_destroy(Hashtable **h) {
-    Hashtable *temp = *h;
-    for (int i = 0; i < 10; i++) {
-        LL *current = temp->buket[i];
-        list_destroy(&current);
-    }
-    free(temp);
+	if (h != NULL && *h != NULL) {
+        for (int i = 0; i < HASHSIZE; i++) {
+            list_destroy(&((*h)->buket[i]));
+        }
+        free(*h);
+        *h = NULL;
+    } 
 }
