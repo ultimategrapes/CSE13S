@@ -49,15 +49,14 @@ item *list_find(LL *l, bool (*cmpfn)(item *, item *), item *i) {
 }
 
 void list_destroy(LL **ll) {
-    LL *temp = *ll;
-    Node *current = (temp)->head;
-    Node *nnext = NULL;
-    while (current != NULL) {
+    Node *current = (*ll)->head;
+    Node *nnext;
+    while ((current != NULL) && (*ll != NULL)) {
         nnext = current->next;
         free(current);
         current = nnext;
     }
-    free(temp);
+    free(*ll);
     *ll = NULL;
 }
 void list_remove(LL *ll, bool (*cmpfn)(item *, item *), item *iptr) {
