@@ -6,7 +6,7 @@ HEADERS = item.h ll.h hash.h dictwords.h
 
 all: uniqq
 
-$(EXEC): main.o ll.o item.o
+$(EXEC): main.o ll.o item.o uniqq.o
 	$(CC) $^ $(LFLAGS) -o $@
 
 %.o: %.c $(HEADERS)
