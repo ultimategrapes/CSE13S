@@ -1,7 +1,7 @@
 CC = clang
 CFLAGS = -Werror -Wall -Wextra -Wconversion -Wdouble-promotion -Wstrict-prototypes -pedantic
 LFLAGS = 
-EXEC = uniqcounter
+EXEC = uniqq
 HEADERS = item.h ll.h hash.h
 
 all: toy uniqq
