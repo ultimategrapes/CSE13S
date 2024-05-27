@@ -9,8 +9,15 @@
 #include <unistd.h>
 
 int main(int argc, char **argv) {
-    (void) argc;
+    //printf("ARGC IS %d\n", argc);
+    if(argc != 2){
+	    return 0;
+    }
+    
     FILE *file = fopen(argv[1], "r");
+    if(file == NULL){
+	    return 0;
+	   }
     Hashtable *h = hash_create();
     char line[1024];
     int uniqq = 0;
@@ -30,7 +37,7 @@ int main(int argc, char **argv) {
     }
     fclose(file);
     hash_destroy(&h);
-    printf("%d", uniqq);
+    //printf("%d", uniqq);
 
-    return 0;
+    return uniqq;
 }
