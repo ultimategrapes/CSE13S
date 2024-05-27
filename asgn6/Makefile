@@ -6,7 +6,7 @@ HEADERS = item.h ll.h hash.h dictwords.h
 
 all: uniqq
 
-$(EXEC): main.o ll.o item.o uniqq.o
+$(EXEC): main.o ll.o item.o
 	$(CC) $^ $(LFLAGS) -o $@
 
 %.o: %.c $(HEADERS)
@@ -24,7 +24,7 @@ bench2: dictwords_hash.o abstractwords.o bench2.o hash.o ll.o item.o badhash.o
 uniqq: uniqq.o hash.o ll.o item.o badhash.o
 	$(CC) $^ $(LFLAGS) -o $@
 clean:
-	rm -rf $(EXEC) *.o
+	rm -rf uniqq *.o
 
 format:
 	clang-format -i -style=file *.[ch]
