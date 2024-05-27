@@ -3,7 +3,6 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-
 //this function returns a pointer to a LL structure
 LL *list_create(void) {
     LL *l = (LL *) malloc(sizeof(LL));
@@ -16,23 +15,27 @@ LL *list_create(void) {
     return l;
 }
 bool list_add(LL *l, item *i) {
-    Node *n = (Node *) malloc(sizeof(Node));
-    if (n == NULL) {
-        return false;
-    }
-    n->data = *i;
-    n->next = NULL;
-    if (l->head == NULL) {
-        l->head = n;
-        l->tail = n;
-        return true;
-    }
-    else {
-        l->tail->next = n;
-        l->tail = n;
-    }
-    return true;
+	Node *n = (Node *) malloc(sizeof(Node));
+    if (n != NULL) {
+		n->data = *i;
+		n->next = NULL;
+		if(l->head == NULL){
+			l->head = n;
+			l->tail = n;
+			return true;
+	
+		}
+		else{
+			l->tail->next = n;
+			l->tail = n;
+		}
+		return true;
+	}
+    return false;
+
+
 }
+
 item *list_find(LL *l, bool (*cmpfn)(item *, item *), item *i) {
     Node *n = l->head;
     while (n != NULL) {
@@ -44,6 +47,7 @@ item *list_find(LL *l, bool (*cmpfn)(item *, item *), item *i) {
     return NULL;
 }
 void list_destroy(LL **ll) {
+
     Node *current = (*ll)->head;
     Node *nnext;
     while ((current != NULL) && (*ll != NULL)) {
@@ -55,7 +59,7 @@ void list_destroy(LL **ll) {
     *ll = NULL;
 }
 void list_remove(LL *ll, bool (*cmpfn)(item *, item *), item *iptr) {
-    if (ll->head != NULL) {
+	if (ll->head != NULL) {
         Node *previous = NULL;
         Node *current = ll->head;
         while (current != NULL) {
