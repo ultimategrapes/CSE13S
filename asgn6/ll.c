@@ -15,25 +15,22 @@ LL *list_create(void) {
     return l;
 }
 bool list_add(LL *l, item *i) {
-	Node *n = (Node *) malloc(sizeof(Node));
+    Node *n = (Node *) malloc(sizeof(Node));
     if (n != NULL) {
-		n->data = *i;
-		n->next = NULL;
-		if(l->head == NULL){
-			l->head = n;
-			l->tail = n;
-			return true;
-	
-		}
-		else{
-			l->tail->next = n;
-			l->tail = n;
-		}
-		return true;
-	}
+        n->data = *i;
+        n->next = NULL;
+        if (l->head == NULL) {
+            l->head = n;
+            l->tail = n;
+            return true;
+
+        } else {
+            l->tail->next = n;
+            l->tail = n;
+        }
+        return true;
+    }
     return false;
-
-
 }
 
 item *list_find(LL *l, bool (*cmpfn)(item *, item *), item *i) {
@@ -59,7 +56,7 @@ void list_destroy(LL **ll) {
     *ll = NULL;
 }
 void list_remove(LL *ll, bool (*cmpfn)(item *, item *), item *iptr) {
-	if (ll->head != NULL) {
+    if (ll->head != NULL) {
         Node *previous = NULL;
         Node *current = ll->head;
         while (current != NULL) {
@@ -69,19 +66,18 @@ void list_remove(LL *ll, bool (*cmpfn)(item *, item *), item *iptr) {
                     if (current->next == NULL) {
                         ll->tail = NULL;
                     }
+                } else if (previous != NULL) {
+                    previous->next = current->next;
+                    if (current->next == NULL) {
+                        ll->tail = previous;
+                    }
                 }
-             else if (previous != NULL) {
-                previous->next = current->next;
-                if (current->next == NULL) {
-                    ll->tail = previous;
-                }
+                free(current);
+                return;
             }
-            free(current);
-            return;
+            previous = current;
+            current = current->next;
         }
-        previous = current;
-        current = current->next;
+        return;
     }
-    return;
-}
 }
