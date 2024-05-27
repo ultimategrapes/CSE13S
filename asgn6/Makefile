@@ -2,9 +2,9 @@ CC = clang
 CFLAGS = -Werror -Wall -Wextra -Wconversion -Wdouble-promotion -Wstrict-prototypes -pedantic
 LFLAGS = 
 EXEC = uniqcounter
-HEADERS = item.h ll.h hash.h dictwords.h
+HEADERS = item.h ll.h hash.h
 
-all: uniqq
+all: toy uniqq
 
 $(EXEC): main.o ll.o item.o
 	$(CC) $^ $(LFLAGS) -o $@
