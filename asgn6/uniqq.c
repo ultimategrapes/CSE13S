@@ -15,10 +15,10 @@ int main(int argc, char **argv) {
         fd = open(filename, O_RDONLY);
         if (fd == -1) {
             printf("s");
-            exit(1);
+            exit(0);
         }
     } else {
-        exit(1);
+        exit(0);
     }
 
 	char buffy[1000];
