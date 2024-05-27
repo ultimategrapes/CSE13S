@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include <string.h>
+
 void funsies(void);
 int main(int argc, char **argv) {
     int fd = 0;
@@ -24,26 +24,27 @@ int main(int argc, char **argv) {
 	char buffy[1000];
 	ssize_t res = 0;
 	do{
-		const char *token;
-    		//char *saveptr;
-		token = strtok(argv[1], " ");
-		printf("token is: %s\n", token);
 		int words = 0;
 	res = read(fd, buffy, 1000);
 		for( int i = 0; i < res; i++){
+			if (buffy[i] == '\n'){
 				//printf("words bfr reset %d\n", words);
 				
 				
 				
+				
 				words =0;
-			printf("%c", buffy[i]);
+			}
+			else{
+			//printf("%c", buffy[i]);
 			words++;
+			}
 
 		}
 
 
 	}while(res>0);
-
+	printf("4");
 
     return 0;
 }
