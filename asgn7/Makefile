@@ -9,7 +9,7 @@ all: tsp stack_test
 
 all: $(EXEC) $(EXEC_STACK_TEST)
 
-$(EXEC): $(OBJS)
+$(EXEC): tsp.o stack.o path.o graph.o 
 	$(CC) -o $(EXEC) $(OBJS)
 
 $(EXEC_STACK_TEST): stack_test.o stack.o
