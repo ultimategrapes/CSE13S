@@ -18,6 +18,9 @@ clean:
 scan-build: clean
 	scan-build --use-cc=clang make
 
+clean:
+	rm -rf tsp *.o
+
 format:
 	clang-format -i -style=file *.[ch]
 .PHONY: all clean format
