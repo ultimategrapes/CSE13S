@@ -1,16 +1,18 @@
 CC=clang
 CFLAGS=-Werror -Wall -Wextra -Wconversion -Wdouble-promotion -Wstrict-prototypes -pedantic
+OBJS=graph.o path.o stack.o tsp.o
 HEAD=graph.h path.h stack.h
-all: tsp stack_test
+EXEC=tsp
 
-tsp: tsp.o stack.o path.o graph.o 
-	$(CC) $^ $(LFLAGS) -o $@
+.PHONY: clean format scan-build
 
-stack_test: stack_test.o stack.o
-	$(CC) $^ $(LFLAGS) -o $@
+all: $(EXEC)
 
-%.o: %.c graph.h path.h stack.h
-	$(CC) $(CFLAGS) -c $<
+$(EXEC): $(OBJS)
+	$(CC) -o $(EXEC) $(OBJS)
+
+%.o: %.c graph.h
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(EXEC) *.o
@@ -18,9 +20,7 @@ clean:
 scan-build: clean
 	scan-build --use-cc=clang make
 
-clean:
-	rm -rf tsp *.o
-
 format:
 	clang-format -i -style=file *.[ch]
-.PHONY: all clean format
+
+
