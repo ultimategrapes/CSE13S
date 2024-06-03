@@ -2,7 +2,6 @@ CC=clang
 CFLAGS=-Werror -Wall -Wextra -Wconversion -Wdouble-promotion -Wstrict-prototypes -pedantic
 HEAD=graph.h path.h stack.h
 all: tsp stack_test
-.PHONY: clean format scan-build
 
 tsp: tsp.o stack.o path.o graph.o 
 	$(CC) $^ $(LFLAGS) -o $@
@@ -21,4 +20,4 @@ scan-build: clean
 
 format:
 	clang-format -i -style=file *.[ch]
-
+.PHONY: all clean format
