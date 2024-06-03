@@ -1,19 +1,17 @@
 CC=clang
 CFLAGS=-Werror -Wall -Wextra -Wconversion -Wdouble-promotion -Wstrict-prototypes -pedantic
-OBJS=graph.o path.o stack.o tsp.o
 HEAD=graph.h path.h stack.h
 all: tsp stack_test
 .PHONY: clean format scan-build
 
-
 tsp: tsp.o stack.o path.o graph.o 
-	$(CC) -o $(EXEC) $(OBJS)
+	$(CC) $^ $(LFLAGS) -o $@
 
 stack_test: stack_test.o stack.o
-	$(CC) -o $@ $^
+	$(CC) $^ $(LFLAGS) -o $@
 
 %.o: %.c graph.h path.h stack.h
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $<
 
 clean:
 	rm -f $(EXEC) *.o
