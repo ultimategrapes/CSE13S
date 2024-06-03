@@ -4,7 +4,7 @@ OBJS=graph.o path.o stack.o tsp.o
 HEAD=graph.h path.h stack.h
 EXEC=tsp
 EXEC_STACK_TEST=stack_test
-
+all: tsp stack_test
 .PHONY: clean format scan-build
 
 all: $(EXEC) $(EXEC_STACK_TEST)
