@@ -1,0 +1,84 @@
+#include <stdio.h>
+#include "stack.h"
+#include <stdlib.h>
+
+typedef struct stack{
+	uint32_t capacity;
+	uint32_t top;
+	uint32_t *items;
+} Stack;
+
+Stack *stack_create(uint32_t capacity){
+	Stack *s = (Stack *) malloc(sizeof(Stack));
+	s->capacity = capacity;
+	s->top = 0;
+
+	//memory for <capacity> numbers
+	s->items = calloc(s->capacity, sizeof(uint32_t));
+	return s;
+}
+
+void stack_free(Stack **sp){
+	if(sp != NULL && *sp != NULL){
+		if((*sp)->items){
+			free((*sp)->items);
+			(*sp)->items = NULL;
+		}
+		free(*sp);
+	}
+	if (sp!=NULL){
+		*sp = NULL;
+	}
+}
+
+bool stack_push(Stack *s, uint32_t val){
+	/*if(stack_full(s)){
+		return false;
+	}
+	*/
+	s->items[s->top] = val;
+	s->top++;
+	return true;
+}
+
+bool stack_pop(Stack *s, uint32_t *val){
+	//printf("TOP PREPOP: %d\n", s->top);
+	if(s->top >= 0){
+		*val = s->items[s->top - 1];
+		s->top--;
+		//printf("TOP POSTPOP: %d\n", s->top);
+		return true;
+	}
+	//printf("TOP POSTPOP: %d\n", s->top);
+	return false;
+}
+
+bool stack_peek(const Stack *s, uint32_t *val){
+	//printf("TOP IS: %d\n", s->top);
+	if(s->top >= 0){
+		*val = s->items[s->top - 1];
+		return true;
+	}
+	return false;
+}
+
+bool stack_empty(const Stack *s){
+	//printf("STACK EMPTY: TOP: %d\n", s->top);	
+	if(s->top == 0){
+		return true;
+	}
+	return false;
+}
+
+bool stack_full(const Stack *s){
+	if(s->top == s->capacity){
+		return true;
+	}
+	return false;
+}
+
+uint32_t stack_size(const Stack *s){
+	return s->top;
+}
+
+
