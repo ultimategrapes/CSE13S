@@ -1,28 +1,51 @@
 #include <stdio.h>
 #include "graph.h"
 #include <stdbool.h>
+#include <stdlib.h>
+
+
+
 typedef struct graph{
-	uint32_t verticies;
+	uint32_t vertices;
 	bool directed;
-	bool *visted;
+	bool *visited;
 	char **names;
 	uint32_t **weights;
 } Graph;
 
-
-/*
-Graph *graph_create(uint32_t verticies, bool directed){
+Graph *graph_create(uint32_t vertices, bool directed){
 	//calloc initializes everything with zeros
-	Graph *g = calloc(l, sizeof(Graph));
-	g->verticies = verticies;
+	Graph *g = calloc(1, sizeof(Graph));
+	g->vertices = vertices;
 	g->directed = directed;
 	g->visited = calloc(vertices, sizeof(bool));
 	g->names = calloc(vertices, sizeof(char *));
-	g->weights = calloc(vertices, sozeof(g->weights[0]));
+	g->weights = calloc(vertices, sizeof(g->weights[0]));
 	//allocating each row in the adjacency matrix
-	for(uint32_t i = 0; i < vertices; ++1){
+	for(uint32_t i = 0; i < vertices; ++i){
 		g->weights[i] = calloc(vertices, sizeof(g->weights[0][0]));
 	}
 	return g;
 }
-*/
+
+void graph_free(Graph **gp){
+	if(gp != NULL && *gp!= NULL){
+		for(uint32_t i = 0; i < (*gp)->vertices; ++i){
+			free((*gp)->weights[i]);
+		}
+		
+	}
+}
+
+uint32_t graph_vertices(const Graph *g){
+	return g->vertices;
+}
+
+void graph_add_edge(Graph *g, uint32_t start, uint32_t end, uint32_t weight){
+	(void)g;
+	(void)start;
+	(void)end;
+	(void)weight;
+}
+
+
