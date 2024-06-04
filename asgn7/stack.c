@@ -72,7 +72,7 @@ bool stack_empty(const Stack *s) {
 }
 
 bool stack_full(const Stack *s) {
-    if (s->top - 1 == s->capacity) {
+    if (s->top >= s->capacity) {
         return true;
     }
     return false;
