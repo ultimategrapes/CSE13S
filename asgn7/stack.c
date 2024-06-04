@@ -75,7 +75,10 @@ bool stack_full(const Stack *s) {
     if (s->top >= s->capacity) {
         return true;
     }
-    return false;
+    else{
+    	return false;
+
+    }
 }
 
 uint32_t stack_size(const Stack *s) {
