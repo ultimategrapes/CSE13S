@@ -58,12 +58,12 @@ bool stack_pop(Stack *s, uint32_t *val) {
 }
 
 bool stack_peek(const Stack *s, uint32_t *val) {
-    //printf("TOP IS: %d\n", s->top);
-    if (s->top >= 0) {
-        *val = s->items[s->top - 1];
+        if(stack_empty(s)){
+		return false;
+	}
+	
+	*val = s->items[s->top - 1];
         return true;
-    }
-    return false;
 }
 
 bool stack_empty(const Stack *s) {
@@ -91,7 +91,10 @@ uint32_t stack_size(const Stack *s) {
 void stack_copy(Stack *dst, const Stack *src){
 	dst->capacity = src->capacity;
 	dst->top = src->top;
-	dst->items = src->items;
+	dst->items = (uint32_t *) calloc(dst->capacity, sizeof(uint32_t));
+	for(uint32_t i = 0; i < src->top; i++){
+		dst->items[i] = src->items[i];
+	}	
 }
 
 void stack_print(const Stack *s, FILE *f, char *vals[]){
