@@ -33,10 +33,9 @@ void stack_free(Stack **sp) {
 }
 
 bool stack_push(Stack *s, uint32_t val) {
-    /*if(stack_full(s)){
+    if(stack_full(s)){
 		return false;
-	}
-	*/
+    }
     s->items[s->top] = val;
     s->top++;
     return true;
@@ -44,7 +43,11 @@ bool stack_push(Stack *s, uint32_t val) {
 
 bool stack_pop(Stack *s, uint32_t *val) {
     //printf("TOP PREPOP: %d\n", s->top);
-    if (s->top >= 0) {
+    if(stack_empty(s)){
+	    return false;
+	   }
+	
+	if (s->top >= 0) {
         *val = s->items[s->top - 1];
         s->top--;
         //printf("TOP POSTPOP: %d\n", s->top);
