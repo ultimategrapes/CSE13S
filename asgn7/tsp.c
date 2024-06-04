@@ -2,10 +2,9 @@
 #include "path.h"
 #include "stack.h"
 #include "graph.h"
-
-
+#include "vertices.h"
 
 int main(void){
-	printf("hello");
+	printf("SSS\n");
 	return 0;
 }
