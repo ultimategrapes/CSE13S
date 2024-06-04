@@ -33,6 +33,7 @@ void graph_free(Graph **gp) {
             free((*gp)->weights[i]);
         }
     }
+
 }
 
 uint32_t graph_vertices(const Graph *g) {
@@ -67,6 +68,7 @@ char **graph_get_names(const Graph *g){
 }
 
 void graph_add_vertex(Graph *g, const char *name, uint32_t v){
+	g->names[v] = malloc(strlen(name) + 1);
 	strcpy(g->names[v], name);
 }
 
