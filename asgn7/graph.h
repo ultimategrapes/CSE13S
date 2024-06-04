@@ -35,6 +35,6 @@ void graph_add_vertex(Graph *g, const char *name, uint32_t v);
 
 const char *graph_get_vertex_name(const Graph *g, uint32_t v);
 
-void graph_print(const Graph *g);
+//void graph_print(const Graph *g);
 
 #endif
