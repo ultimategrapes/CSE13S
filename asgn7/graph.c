@@ -28,11 +28,16 @@ Graph *graph_create(uint32_t vertices, bool directed) {
 }
 
 void graph_free(Graph **gp) {
-    if (gp != NULL && *gp != NULL) {
+	free((*gp)->visited);
         for (uint32_t i = 0; i < (*gp)->vertices; ++i) {
-            free((*gp)->weights[i]);
+            free((*gp)->names[i]);
+		free((*gp)->weights[i]);
         }
-    }
+	free((*gp)->weights);
+    free((*gp)->names);
+    
+    free(*gp);
+    *gp = NULL;
 
 }
 
@@ -68,8 +73,9 @@ char **graph_get_names(const Graph *g){
 }
 
 void graph_add_vertex(Graph *g, const char *name, uint32_t v){
-	g->names[v] = malloc(strlen(name) + 1);
-	strcpy(g->names[v], name);
+	if(g->names[v]) free(g->names[v]);
+	g->names[v] = strdup(name);
+
 }
 
 const char *graph_get_vertex_name(const Graph *g, uint32_t v){
