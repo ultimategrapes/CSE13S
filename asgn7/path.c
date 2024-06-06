@@ -20,6 +20,7 @@ void path_free(Path **pp) {
     	stack_free(&(*pp)->vertices);
 	(*pp)->vertices = NULL;
 	free(*pp);
+	*pp = NULL;
 }
 
 uint32_t path_vertices(const Path *p) {
