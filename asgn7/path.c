@@ -47,9 +47,12 @@ void path_add(Path *p, uint32_t val, const Graph *g){
 uint32_t path_remove(Path *p, const Graph *g){
 	uint32_t removed;
 	if(stack_pop(p->vertices, &removed)){
-		if(!stack_empty(p->vertices) && stack_size(p->vertices) > 0){
+		if(!stack_empty(p->vertices) && stack_size(p->vertices) > 1){
 			uint32_t previous = stack_peek(p->vertices, &previous);
 			p->total_weight -= graph_get_weight(g, previous, removed);
+		}
+		else if (stack_size(p->vertices) == 1){
+			p->total_weight = 0;
 		}
 	}
 	return removed;
@@ -80,8 +83,9 @@ void path_copy(Path *dst, const Path *src){
 
 void path_print(const Path *p, FILE *f, const Graph *g){
 	fprintf(f, "PATH STATS\n");
-	fprintf(f, "PATH TOTAL WEIGHT: %d\n", p->total_weight);
-	fprintf(f, "PATH VERTICES: ");
+	fprintf(f, "	PATH TOTAL WEIGHT: %d\n", p->total_weight);
+	fprintf(f, "SIZE OF STACK: %d\n", stack_size(p->vertices));
+	fprintf(f, "	PATH VERTICES: ");
 	char **vertex_names = graph_get_names(g);
 	stack_print(p->vertices, f, vertex_names);
 	fprintf(f, "\n");
