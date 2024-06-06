@@ -46,10 +46,27 @@ void path_add(Path *p, uint32_t val, const Graph *g){
 
 uint32_t path_remove(Path *p, const Graph *g){
 	uint32_t removed;
+	/*
+	printf("stack pre remove:\n");
+	char **vertex_names1 = graph_get_names(g);
+        stack_print(p->vertices, stdout, vertex_names1);
+        printf("\n");
+	*/
+
 	if(stack_pop(p->vertices, &removed)){
+		
+		/*	
+		printf("stack prost remove:\n");
+        	stack_print(p->vertices, stdout, vertex_names1);
+        	printf("\n");
+		*/
+
 		if(stack_size(p->vertices) > 1){
-			uint32_t previous = stack_peek(p->vertices, &previous);
+			uint32_t previous;
+			stack_peek(p->vertices, &previous);
 			p->total_weight -= graph_get_weight(g, previous, removed);
+		
+			//printf("\n---remove---\nremoved vertex: %d weight: %d\n", removed, graph_get_weight(g, previous, removed));
 		}
 		else{	
 			p->total_weight = 0;

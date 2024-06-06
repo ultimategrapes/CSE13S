@@ -62,7 +62,7 @@ bool stack_peek(const Stack *s, uint32_t *val) {
 		return false;
 	}
 	
-	*val = s->items[s->top - 1];
+	*val = s->items[(s->top) - 1];
         return true;
 }
 
