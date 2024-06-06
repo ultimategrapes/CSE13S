@@ -1,30 +1,72 @@
-#include <stdio.h>
 #include "path.h"
-#include <stdlib.h>
+#include <assert.h>
 #include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 typedef struct path {
-	uint32_t total_weight;
-	Stack *vertices;
+    uint32_t total_weight;
+    Stack *vertices;
 } Path;
 
-Path *path_create(uint32_t capacity){
-	Path *p = calloc(1, sizeof(Path));
-	p->total_weight = 0;
-	p->vertices = stack_create(capacity);
-	return p;
+Path *path_create(uint32_t capacity) {
+    Path *p = calloc(1, sizeof(Path));
+    p->total_weight = 0;
+    p->vertices = stack_create(capacity);
+    return p;
 }
 
-void path_free(Path **pp){
-	(void)pp;
+void path_free(Path **pp) {
+    	stack_free(&(*pp)->vertices);
+	free(*pp);
 }
 
-uint32_t path_vertices(const Path *p){
-	return stack_size(p->vertices);
+uint32_t path_vertices(const Path *p) {
+    return stack_size(p->vertices);
 }
 
-uint32_t path_distance(const Path *p){
-	return p->total_weight;
+uint32_t path_distance(const Path *p) {
+    return p->total_weight;
 }
 
+void path_add(Path *p, uint32_t val, const Graph *g){
+	stack_push(p->vertices, val);
+	if(!stack_empty(p->vertices)){
+		uint32_t previous = stack_peek(p->vertices, &previous);
+		p->total_weight += graph_get_weight(g, previous, val);
+	}
+}
 
+uint32_t path_remove(Path *p, const Graph *g){
+	uint32_t removed;
+	if(stack_pop(p->vertices, &removed)){
+		if(!stack_empty(p->vertices)){
+			uint32_t previous = stack_peek(p->vertices, &previous);
+			p->total_weight -= graph_get_weight(g, previous, removed);
+		}
+	}
+	return removed;
+}
+
+void path_copy(Path *dst, const Path *src){
+	dst->total_weight = src->total_weight;
+	while (!stack_empty(dst->vertices)) {
+        uint32_t dummy;
+        stack_pop(dst->vertices, &dummy);
+    }
+    
+    Stack *s = stack_create(stack_size(src->vertices));
+    while (!stack_empty(src->vertices)) {
+        uint32_t vertex;
+        stack_pop(src->vertices, &vertex);
+        stack_push(s, vertex);
+    }
+    while (!stack_empty(s)) {
+        uint32_t vertex;
+        stack_pop(s, &vertex);
+        stack_push(dst->vertices, vertex);
+        stack_push(src->vertices, vertex);
+    }
+    
+    stack_free(&s);
+}
