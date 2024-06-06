@@ -27,6 +27,9 @@ uint32_t path_vertices(const Path *p) {
 }
 
 uint32_t path_distance(const Path *p) {
+	if(stack_size(p->vertices) <= 1){
+		return 0;
+	}
 	return p->total_weight;
 }
 
