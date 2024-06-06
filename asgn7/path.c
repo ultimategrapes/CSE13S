@@ -48,7 +48,8 @@ uint32_t path_remove(Path *p, const Graph *g){
 	uint32_t removed;
 	if(stack_pop(p->vertices, &removed)){
 		if(stack_size(p->vertices) > 1){
-			uint32_t previous = stack_peek(p->vertices, &previous);
+			uint32_t previous;
+			previous = stack_peek(p->vertices, &previous);
 			p->total_weight -= graph_get_weight(g, previous, removed);
 		}
 		else{	
