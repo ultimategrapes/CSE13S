@@ -99,7 +99,7 @@ void stack_copy(Stack *dst, const Stack *src){
 
 void stack_print(const Stack *s, FILE *f, char *vals[]){
 	for(uint32_t i = 0; i < s->top; i++){
-		fprintf(f, "%s ", vals[s->items[i]]);
+		fprintf(f, "%s\n", vals[s->items[i]]);
 	}
 }
 
