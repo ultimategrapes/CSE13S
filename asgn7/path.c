@@ -27,9 +27,6 @@ uint32_t path_vertices(const Path *p) {
 }
 
 uint32_t path_distance(const Path *p) {
-	if(stack_size(p->vertices) <= 1){
-		return 0;
-	}
 	return p->total_weight;
 }
 
@@ -42,7 +39,7 @@ void path_add(Path *p, uint32_t val, const Graph *g){
 		stack_push(p->vertices, val);
 		p->total_weight += graph_get_weight(g, previous, val);
 	}
-	else{
+	else if (!stack_full(p->vertices)){
 		stack_push(p->vertices, val);
 	}
 }
