@@ -37,7 +37,7 @@ uint32_t path_distance(const Path *p) {
 
 void path_add(Path *p, uint32_t val, const Graph *g){
 	stack_push(p->vertices, val);
-	if(!stack_empty(p->vertices)){
+	if(!stack_empty(p->vertices) && stack_size(p->vertices) > 0){
 		uint32_t previous = stack_peek(p->vertices, &previous);
 		p->total_weight += graph_get_weight(g, previous, val);
 	}
@@ -46,7 +46,7 @@ void path_add(Path *p, uint32_t val, const Graph *g){
 uint32_t path_remove(Path *p, const Graph *g){
 	uint32_t removed;
 	if(stack_pop(p->vertices, &removed)){
-		if(!stack_empty(p->vertices)){
+		if(!stack_empty(p->vertices) && stack_size(p->vertices) > 0){
 			uint32_t previous = stack_peek(p->vertices, &previous);
 			p->total_weight -= graph_get_weight(g, previous, removed);
 		}
