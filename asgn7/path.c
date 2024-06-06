@@ -3,7 +3,6 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-
 typedef struct path {
     uint32_t total_weight;
     Stack *vertices;
@@ -28,34 +27,36 @@ uint32_t path_vertices(const Path *p) {
 }
 
 uint32_t path_distance(const Path *p) {
-    if(stack_size(p->vertices) == 1){
-	    return 0;
-	   }
-    else{
 	return p->total_weight;
-	}
 }
 
 void path_add(Path *p, uint32_t val, const Graph *g){
-	stack_push(p->vertices, val);
-	if(!stack_empty(p->vertices) && stack_size(p->vertices) > 0){
-		uint32_t previous = stack_peek(p->vertices, &previous);
+	
+	if(stack_size(p->vertices) >= 1){
+		
+		uint32_t previous;
+		stack_peek(p->vertices, &previous);	
+		stack_push(p->vertices, val);
 		p->total_weight += graph_get_weight(g, previous, val);
+	}
+	else{
+		stack_push(p->vertices, val);
 	}
 }
 
 uint32_t path_remove(Path *p, const Graph *g){
 	uint32_t removed;
 	if(stack_pop(p->vertices, &removed)){
-		if(!stack_empty(p->vertices) && stack_size(p->vertices) > 1){
+		if(stack_size(p->vertices) > 1){
 			uint32_t previous = stack_peek(p->vertices, &previous);
 			p->total_weight -= graph_get_weight(g, previous, removed);
 		}
-		else if (stack_size(p->vertices) == 1){
+		else{	
 			p->total_weight = 0;
 		}
+		return removed;
 	}
-	return removed;
+	return 0;
 }
 
 void path_copy(Path *dst, const Path *src){
@@ -82,10 +83,10 @@ void path_copy(Path *dst, const Path *src){
 }
 
 void path_print(const Path *p, FILE *f, const Graph *g){
-	fprintf(f, "PATH STATS\n");
-	fprintf(f, "	PATH TOTAL WEIGHT: %d\n", p->total_weight);
-	fprintf(f, "SIZE OF STACK: %d\n", stack_size(p->vertices));
-	fprintf(f, "	PATH VERTICES: ");
+	fprintf(f, "\n----PATH STATS----\n");
+	fprintf(f, "TOTAL WEIGHT: %d\n", p->total_weight);
+	fprintf(f, "# OF VERTICES: %d\n", stack_size(p->vertices));
+	fprintf(f, "VERTICES: ");
 	char **vertex_names = graph_get_names(g);
 	stack_print(p->vertices, f, vertex_names);
 	fprintf(f, "\n");
