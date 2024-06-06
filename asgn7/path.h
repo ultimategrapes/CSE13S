@@ -29,6 +29,6 @@ uint32_t path_remove(Path *p, const Graph *g);
 
 void path_copy(Path *dst, const Path *src);
 
-//void path_print(const Path *p, FILE *f, const Graph *g);
+void path_print(const Path *p, FILE *f, const Graph *g);
 
 #endif

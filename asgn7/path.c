@@ -18,6 +18,7 @@ Path *path_create(uint32_t capacity) {
 
 void path_free(Path **pp) {
     	stack_free(&(*pp)->vertices);
+	(*pp)->vertices = NULL;
 	free(*pp);
 }
 
@@ -69,4 +70,14 @@ void path_copy(Path *dst, const Path *src){
     }
     
     stack_free(&s);
+}
+
+void path_print(const Path *p, FILE *f, const Graph *g){
+	fprintf(f, "PATH STATS\n");
+	fprintf(f, "PATH TOTAL WEIGHT: %d\n", p->total_weight);
+	fprintf(f, "PATH VERTICES: ");
+	char **vertex_names = graph_get_names(g);
+	stack_print(p->vertices, f, vertex_names);
+	fprintf(f, "\n");
+
 }
