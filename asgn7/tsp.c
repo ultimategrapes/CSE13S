@@ -7,14 +7,16 @@
 #include <unistd.h>
 void dfs(Graph *g, uint32_t vertex, Path *p);
 void dfs_graph(Graph *g);
-void argumentpoint(bool d, FILE *fout);
-void noargumentpoint(FILE *fout);
+void argumentpoint(bool d);
+void noargumentpoint(void);
 
 
 char* param;
 uint32_t vertices = 0;
 bool d = false;
 bool o = false;
+char* outputfilenn;
+FILE *fout;
 int main(int argc, char **argv) {
 		
 	param = argv[argc - 1];
@@ -30,24 +32,23 @@ int main(int argc, char **argv) {
 	unsigned n1 = 0;
 	printf("%d\n", (fscanf(f1, "%u\n", &n1)));
 	*/
-	
+		
 	int opt;
 	bool i = false;
 	bool h = false;
 	int optinputs = 0;
-	FILE *fout;
 	while((opt = getopt(argc, argv, "o:dhi:")) != -1){
 		if (opt == 'i'){
 			i = true;
-			printf("OPTARG IS %s\n", optarg);
+			//printf("OPTARG IS %s\n", optarg);
 			param = optarg;
 			optinputs++;
 		}
 		if (opt == 'o'){
 			o = true;
-			printf("OPTARG IS %s\n", optarg);
-			char *outputfilename = optarg;
-			fout = fopen(outputfilename, "w");
+			//printf("OPTARG IS %s\n", optarg);
+			outputfilenn = optarg;
+			fout = fopen(outputfilenn, "w");
 			optinputs++;
 
                 }
@@ -61,26 +62,22 @@ int main(int argc, char **argv) {
 		}
 	
 	}
-	//n holds the amount of vertices
-	
+	//n holds the amount of vertices	
 	if(h){
 		printf("help\n");
 	}
 	if(i){
-		argumentpoint(d, fout);
+		argumentpoint(d);
 	}
 	else{
-		noargumentpoint(fout);
+		noargumentpoint();
 	}
     
 
     	return 0;
 }
 
-void argumentpoint(bool d, FILE *fout){
-	if(!o){
-		(void)fout;
-	}	
+void argumentpoint(bool d){
 	char *filename = param;
 	FILE *f = fopen(filename, "r");
 	if (f == NULL){
@@ -135,17 +132,15 @@ void argumentpoint(bool d, FILE *fout){
 	//Stack *numpaths = stack_create(vertices);
 	dfs_graph(g);
 	
-	
 	//graph_print(g);
 	graph_free(&g);
 	fclose(f);
-	fclose(fout);
+	if(o){
+		fclose(fout);
+	}
 }
 
-void noargumentpoint(FILE *fout){
-	if(!o){
-                (void)fout;
-        }
+void noargumentpoint(void){
 	uint32_t n = 0;
 	if(1 == (scanf("%u\n", &n))){
 		vertices = n;
@@ -190,23 +185,35 @@ void noargumentpoint(FILE *fout){
 
 	}
         //Stack *numpaths = stack_create(vertices);
-	
 	dfs_graph(g);
-
-
+	fclose(fout);
         //graph_print(g);
         graph_free(&g);
 
 
-	
+	if(o){
+                fclose(fout);
+        }
 }
 void dfs_graph(Graph *g){
 	if(graph_get_weight(g, graph_vertices(g) - 1, 0) == 0){
-                printf("No path found! Alissa is lost!\n");
-		return;
+                if(o){
+			fprintf(fout, "No path found! Alissa is lost!\n");
+			return;
+		}
+		else{
+			printf("No path found! Alissa is lost!\n");
+                        return;
+		}
         }
 	Path *p = path_create(graph_vertices(g));
-	printf("Alissa starts at:\n");
+	if(o){
+		fprintf(fout, "Alissa starts at:\n");
+	}
+	else{
+		printf("Alissa starts at:\n");
+	}
+		
 	for(uint32_t i = 0; i < graph_vertices(g); i++){
 		if(!graph_visited(g, i)){	
 			//printf("\n---DFS AT %d---\n", i);
@@ -215,8 +222,15 @@ void dfs_graph(Graph *g){
 	}
 	path_add(p, 0, g);
 	char **names = graph_get_names(g);
-        printf("%s", names[0]);
-	printf("Total Distance: %d\n", path_distance(p));
+        if(o){
+		fprintf(fout, "%s", names[0]);
+		fprintf(fout, "Total Distance: %d\n", path_distance(p));
+	}
+	else{
+		printf("%s", names[0]);
+		printf("Total Distance: %d\n", path_distance(p));
+	}
+		
 	//path_print(p, stdout, g);
 	path_free(&p);
 }
@@ -224,7 +238,13 @@ void dfs_graph(Graph *g){
 void dfs(Graph *g, uint32_t vertex, Path *p){
 	graph_visit_vertex(g, vertex);
 	char **names = graph_get_names(g);
-	printf("%s", names[vertex]);
+	if(o){
+		fprintf(fout, "%s", names[vertex]);
+	}
+	else{
+		printf("%s", names[vertex]);
+	}
+		
 	path_add(p, vertex, g);
         /*
 	printf("ADDING %d TO PATH\n", vertex);
