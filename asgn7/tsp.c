@@ -96,16 +96,24 @@ void argumentpoint(void){
 	uint32_t weight;
 
 	uint32_t edges;
+	uint32_t added_edges = 0;
 	fscanf(f, "%d\n", &edges);
 	for(uint32_t i = 0; i < edges; i++){
 		fscanf(f, "%d %d %d\n", &start, &end, &weight);
 	       	graph_add_edge(g, start, end, weight);
+		added_edges++;
+	}
+	if(added_edges < graph_vertices(g)){
+		printf("No path found! Alissa is lost!\n");
+		return;
 	}
 	//Stack *numpaths = stack_create(vertices);
 	dfs_graph(g);
 	
 	
 	//graph_print(g);
+	graph_free(&g);
+	fclose(f);
 }
 
 void noargumentpoint(void){
@@ -128,6 +136,7 @@ void dfs_graph(Graph *g){
         printf("%s", names[0]);
 	printf("Total Distance: %d\n", path_distance(p));
 	//path_print(p, stdout, g);
+	path_free(&p);
 }
 
 void dfs(Graph *g, uint32_t vertex, Path *p){
