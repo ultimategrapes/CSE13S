@@ -111,7 +111,7 @@ void argumentpoint(bool d){
 	}
 	if(added_edges < graph_vertices(g)){
 		if(d){
-			printf("No path found! Alissa ddis lost!\n");
+			printf("No path found! Alissa is lost!\n");
 			return;
 		}
 	}
