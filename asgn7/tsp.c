@@ -154,7 +154,8 @@ void noargumentpoint(void){
                 return;
         }
         //Stack *numpaths = stack_create(vertices);
-        dfs_graph(g);
+	
+	dfs_graph(g);
 
 
         //graph_print(g);
@@ -164,6 +165,10 @@ void noargumentpoint(void){
 	
 }
 void dfs_graph(Graph *g){
+	if(graph_get_weight(g, graph_vertices(g) - 1, 0) == 0){
+                printf("No path found! Alissa is lost!\n");
+		return;
+        }
 	Path *p = path_create(graph_vertices(g));
 	printf("Alissa starts at:\n");
 	for(uint32_t i = 0; i < graph_vertices(g); i++){
