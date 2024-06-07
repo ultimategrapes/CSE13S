@@ -80,6 +80,11 @@ void argumentpoint(void){
 		vertices =  n;
 	}
 	Graph *g = graph_create(vertices, d);
+	if(graph_vertices(g) == 0){
+		printf("tsp: must provide number of edges\n");
+		return;
+	}
+	
 	for(uint32_t i =0; i < vertices; i++){
 		char name[1024];
 		fgets(name, sizeof(name), f);
