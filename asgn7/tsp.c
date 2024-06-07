@@ -186,7 +186,6 @@ void noargumentpoint(void){
 	}
         //Stack *numpaths = stack_create(vertices);
 	dfs_graph(g);
-	fclose(fout);
         //graph_print(g);
         graph_free(&g);
 
