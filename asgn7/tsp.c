@@ -7,7 +7,7 @@
 #include <unistd.h>
 void dfs(Graph *g, uint32_t vertex, Path *p);
 void dfs_graph(Graph *g);
-void argumentpoint(void);
+void argumentpoint(bool d);
 void noargumentpoint(void);
 
 
@@ -64,7 +64,7 @@ int main(int argc, char **argv) {
 		printf("help\n");
 	}
 	if(i){
-		argumentpoint();
+		argumentpoint(d);
 	}
 	else{
 		noargumentpoint();
@@ -74,7 +74,7 @@ int main(int argc, char **argv) {
     	return 0;
 }
 
-void argumentpoint(void){
+void argumentpoint(bool d){
 	
 	char *filename = param;
 	FILE *f = fopen(filename, "r");
@@ -110,8 +110,10 @@ void argumentpoint(void){
 		added_edges++;
 	}
 	if(added_edges < graph_vertices(g)){
-		printf("No path found! Alissa is lost!\n");
-		return;
+		if(d){
+			printf("No path found! Alissa ddis lost!\n");
+			return;
+		}
 	}
 	//Stack *numpaths = stack_create(vertices);
 	dfs_graph(g);
