@@ -8,6 +8,9 @@
 void dfs(Graph *g, uint32_t vertex, Path *p);
 void dfs_graph(Graph *g);
 void argumentpoint(void);
+void noargumentpoint(void);
+
+
 char* param;
 uint32_t vertices = 0;
 bool d = false;
@@ -62,6 +65,9 @@ int main(int argc, char **argv) {
 	}
 	if(i){
 		argumentpoint();
+	}
+	else{
+		noargumentpoint();
 	}
     
 
@@ -118,9 +124,44 @@ void argumentpoint(void){
 
 void noargumentpoint(void){
 	uint32_t n = 0;
-                if(1 == (scanf("%u\n", &n))){
-                        vertices = n;
-                }
+	if(1 == (scanf("%u\n", &n))){
+		vertices = n;
+	}
+	Graph *g = graph_create(vertices, d);
+	if(graph_vertices(g) == 0){
+		printf("tsp:  must provide number of edges\n");
+                return;
+	}
+	for(uint32_t i =0; i < vertices; i++){
+		char name[1024];
+		fgets(name, sizeof(name), stdin);
+		graph_add_vertex(g, name, i);
+	}
+	uint32_t start;
+        uint32_t end;
+        uint32_t weight;
+
+        uint32_t edges;
+        uint32_t added_edges = 0;
+        scanf("%d\n", &edges);
+        for(uint32_t i = 0; i < edges; i++){
+                scanf("%d %d %d\n", &start, &end, &weight);
+                graph_add_edge(g, start, end, weight);
+                added_edges++;
+        }
+        if(added_edges < graph_vertices(g)){
+                printf("No path found! Alissa is lost!\n");
+                return;
+        }
+        //Stack *numpaths = stack_create(vertices);
+        dfs_graph(g);
+
+
+        //graph_print(g);
+        graph_free(&g);
+
+
+	
 }
 void dfs_graph(Graph *g){
 	Path *p = path_create(graph_vertices(g));
