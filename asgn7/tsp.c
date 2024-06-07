@@ -7,15 +7,16 @@
 #include <unistd.h>
 void dfs(Graph *g, uint32_t vertex, Path *p);
 void dfs_graph(Graph *g);
-void argumentpoint(bool d);
-void noargumentpoint(void);
+void argumentpoint(bool d, FILE *fout);
+void noargumentpoint(FILE *fout);
 
 
 char* param;
 uint32_t vertices = 0;
 bool d = false;
+bool o = false;
 int main(int argc, char **argv) {
-	
+		
 	param = argv[argc - 1];
 	/*printf("ARGC: %d\n", argc);
 	printf("ARGV: %s     %s\n", argv[0], argv[argc - 1]);
@@ -32,16 +33,21 @@ int main(int argc, char **argv) {
 	
 	int opt;
 	bool i = false;
-	bool o = false;
 	bool h = false;
 	int optinputs = 0;
-	while((opt = getopt(argc, argv, "odhi:")) != -1){
+	FILE *fout;
+	while((opt = getopt(argc, argv, "o:dhi:")) != -1){
 		if (opt == 'i'){
 			i = true;
+			printf("OPTARG IS %s\n", optarg);
+			param = optarg;
 			optinputs++;
 		}
 		if (opt == 'o'){
 			o = true;
+			printf("OPTARG IS %s\n", optarg);
+			char *outputfilename = optarg;
+			fout = fopen(outputfilename, "w");
 			optinputs++;
 
                 }
@@ -55,27 +61,26 @@ int main(int argc, char **argv) {
 		}
 	
 	}
-	if(o){
-		printf("write to output\n");
-	}	
 	//n holds the amount of vertices
 	
 	if(h){
 		printf("help\n");
 	}
 	if(i){
-		argumentpoint(d);
+		argumentpoint(d, fout);
 	}
 	else{
-		noargumentpoint();
+		noargumentpoint(fout);
 	}
     
 
     	return 0;
 }
 
-void argumentpoint(bool d){
-	
+void argumentpoint(bool d, FILE *fout){
+	if(!o){
+		(void)fout;
+	}	
 	char *filename = param;
 	FILE *f = fopen(filename, "r");
 	if (f == NULL){
@@ -87,7 +92,12 @@ void argumentpoint(bool d){
 	}
 	Graph *g = graph_create(vertices, d);
 	if(graph_vertices(g) == 0){
-		printf("tsp:  must provide number of edges\n");
+		if(o){
+			fprintf(fout, "tsp:  must provide number of edges\n");
+		}
+		else{
+			printf("tsp:  must provide number of edges\n");
+		}
 		return;
 	}
 	
@@ -111,8 +121,15 @@ void argumentpoint(bool d){
 	}
 	if(added_edges < graph_vertices(g)){
 		if(d){
-			printf("No path found! Alissa is lost!\n");
-			return;
+			if(o){
+				fprintf(fout, "No path found! Alissa is lost!\n");
+				return;
+			}
+			else{	
+				printf("No path found! Alissa is lost!\n");
+				return;
+		
+			}
 		}
 	}
 	//Stack *numpaths = stack_create(vertices);
@@ -122,16 +139,25 @@ void argumentpoint(bool d){
 	//graph_print(g);
 	graph_free(&g);
 	fclose(f);
+	fclose(fout);
 }
 
-void noargumentpoint(void){
+void noargumentpoint(FILE *fout){
+	if(!o){
+                (void)fout;
+        }
 	uint32_t n = 0;
 	if(1 == (scanf("%u\n", &n))){
 		vertices = n;
 	}
 	Graph *g = graph_create(vertices, d);
 	if(graph_vertices(g) == 0){
-		printf("tsp:  must provide number of edges\n");
+		if(o){
+                        fprintf(fout, "tsp:  must provide number of edges\n");
+                }
+                else{
+                        printf("tsp:  must provide number of edges\n");
+                }
                 return;
 	}
 	for(uint32_t i =0; i < vertices; i++){
@@ -152,9 +178,17 @@ void noargumentpoint(void){
                 added_edges++;
         }
         if(added_edges < graph_vertices(g)){
-                printf("No path found! Alissa is lost!\n");
-                return;
-        }
+        	if(o){
+                                fprintf(fout, "No path found! Alissa is lost!\n");
+                                return;
+                        }
+                        else{   
+                                printf("No path found! Alissa is lost!\n");
+                                return;
+                
+                        }
+
+	}
         //Stack *numpaths = stack_create(vertices);
 	
 	dfs_graph(g);
