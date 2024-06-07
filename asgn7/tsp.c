@@ -81,7 +81,7 @@ void argumentpoint(void){
 	}
 	Graph *g = graph_create(vertices, d);
 	if(graph_vertices(g) == 0){
-		printf("tsp: must provide number of edges\n");
+		printf("tsp:  must provide number of edges\n");
 		return;
 	}
 	
