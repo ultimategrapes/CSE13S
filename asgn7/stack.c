@@ -33,8 +33,8 @@ void stack_free(Stack **sp) {
 }
 
 bool stack_push(Stack *s, uint32_t val) {
-    if(stack_full(s)){
-		return false;
+    if (stack_full(s)) {
+        return false;
     }
     s->items[s->top] = val;
     s->top++;
@@ -43,11 +43,11 @@ bool stack_push(Stack *s, uint32_t val) {
 
 bool stack_pop(Stack *s, uint32_t *val) {
     //printf("TOP PREPOP: %d\n", s->top);
-    if(stack_empty(s)){
-	    return false;
-	   }
-	
-	if (s->top >= 0) {
+    if (stack_empty(s)) {
+        return false;
+    }
+
+    if (s->top >= 0) {
         *val = s->items[s->top - 1];
         s->top--;
         //printf("TOP POSTPOP: %d\n", s->top);
@@ -58,12 +58,12 @@ bool stack_pop(Stack *s, uint32_t *val) {
 }
 
 bool stack_peek(const Stack *s, uint32_t *val) {
-        if(s->top == 0){
-		return false;
-	}
-	
-	*val = s->items[(s->top) - 1];
-        return true;
+    if (s->top == 0) {
+        return false;
+    }
+
+    *val = s->items[(s->top) - 1];
+    return true;
 }
 
 bool stack_empty(const Stack *s) {
@@ -77,10 +77,8 @@ bool stack_empty(const Stack *s) {
 bool stack_full(const Stack *s) {
     if (s->top >= s->capacity) {
         return true;
-    }
-    else{
-    	return false;
-
+    } else {
+        return false;
     }
 }
 
@@ -88,13 +86,13 @@ uint32_t stack_size(const Stack *s) {
     return s->top;
 }
 
-void stack_copy(Stack *dst, const Stack *src){
-	dst->capacity = src->capacity;
-	dst->top = src->top;
-	dst->items = (uint32_t *) calloc(dst->capacity, sizeof(uint32_t));
-	for(uint32_t i = 0; i < src->top; i++){
-		dst->items[i] = src->items[i];
-	}	
+void stack_copy(Stack *dst, const Stack *src) {
+    dst->capacity = src->capacity;
+    dst->top = src->top;
+    dst->items = (uint32_t *) calloc(dst->capacity, sizeof(uint32_t));
+    for (uint32_t i = 0; i < src->top; i++) {
+        dst->items[i] = src->items[i];
+    }
 }
 
 /*
@@ -105,10 +103,8 @@ void stack_print(const Stack *s, FILE *f, char *vals[]){
 }
 */
 
-void stack_print(const Stack *s, FILE *f, char *vals[]){
-        for(uint32_t i = 0; i < s->top; i++){
-                fprintf(f, "%s ", vals[s->items[i]]);
-        }
+void stack_print(const Stack *s, FILE *f, char *vals[]) {
+    for (uint32_t i = 0; i < s->top; i++) {
+        fprintf(f, "%s\n", vals[s->items[i]]);
+    }
 }
-
-
