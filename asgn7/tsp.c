@@ -93,10 +93,10 @@ void argumentpoint(bool d){
 	Graph *g = graph_create(vertices, d);
 	if(graph_vertices(g) == 0){
 		if(o){
-			fprintf(fout, "tsp:  must provide number of edges\n");
+			fprintf(fout, "tsp:  error reading number of vertices\n");
 		}
 		else{
-			printf("tsp:  must provide number of edges\n");
+			printf("tsp:  error reading number of vertices\n");
 		}
 		return;
 	}
@@ -114,6 +114,15 @@ void argumentpoint(bool d){
 	uint32_t edges;
 	uint32_t added_edges = 0;
 	fscanf(f, "%d\n", &edges);
+	if(edges == 0){
+		if(o){
+                        fprintf(fout, "tsp:  must provide number of edges\n");
+                }
+                else{
+                        printf("tsp:  must provide number of edges\n");
+                }
+                return;
+	}
 	for(uint32_t i = 0; i < edges; i++){
 		fscanf(f, "%d %d %d\n", &start, &end, &weight);
 	       	graph_add_edge(g, start, end, weight);
@@ -151,10 +160,10 @@ void noargumentpoint(void){
 	Graph *g = graph_create(vertices, d);
 	if(graph_vertices(g) == 0){
 		if(o){
-                        fprintf(fout, "tsp:  must provide number of edges\n");
+                        fprintf(fout, "tsp:  error reading number of vertices\n");
                 }
                 else{
-                        printf("tsp:  must provide number of edges\n");
+                        printf("tsp:  error reading number of vertices\n");
                 }
                 return;
 	}
@@ -170,6 +179,15 @@ void noargumentpoint(void){
         uint32_t edges;
         uint32_t added_edges = 0;
         scanf("%d\n", &edges);
+	if(edges == 0){
+                if(o){
+                        fprintf(fout, "tsp:  must provide number of edges\n");
+                }
+                else{
+                        printf("tsp:  must provide number of edges\n");
+                }
+                return;
+        }
         for(uint32_t i = 0; i < edges; i++){
                 scanf("%d %d %d\n", &start, &end, &weight);
                 graph_add_edge(g, start, end, weight);
